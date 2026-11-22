@@ -23,7 +23,7 @@ Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging
 Woven stores the following in its app container on your device. Some items are also stored in its App Group so that its widgets and Live Activities can read them.
 
 - Your training profile: goal, schedule, experience, equipment, available load, limitations and any notes you add.
-- Plans, coach conversations, workout logs (the Journal), readiness check-ins and timers.
+- Plans, including weekly focuses and per-side set prescriptions, coach conversations, workout logs (the Journal), readiness check-ins and timers. Your plan weight display preference and the status of a week preparation request stay on this device.
 - Heart-rate broadcast history, including heart-rate samples, and heart-rate zone settings.
 - Preferences and the AI provider and model you chose.
 
@@ -211,4 +211,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: f57e9b0559d939a0b4c8501a3e80a62a750b76f482665dca69afb8716276f472 -->
+<!-- woven-privacy-sha256: 9cfb81dc810253ad1735e6fe9094e1d345cef402c360091f0e7e53b30684ba85 -->
