@@ -6,15 +6,15 @@ render_with_liquid: false
 
 # Woven Privacy Policy
 
-Effective November 2, 2026
+Effective November 30, 2026
 
 Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging, an AI training coach and heart-rate broadcasting. It is built by an independent developer ("we", "us"). This policy explains what Woven handles, where that data goes and the choices you have.
 
 ## Summary
 
-- Woven has **no account system and no Woven server**. Your data is stored on your devices; optional iCloud sync copies eligible training data to your private CloudKit database.
+- Your workout library is stored on your devices. Optional iCloud sync copies eligible training data to your private CloudKit database. Connecting Woven Coach sends coaching requests to the server you configure.
 - Apple Health data is read only with your permission. It is never used for advertising, marketing or data mining, and it is never sold.
-- The AI coach sends your conversation and training context to **the AI provider you connect**, such as OpenAI. The Apple Health summary and readiness check-ins are included only if you turn on **Share Health context with Coach**.
+- The AI coach sends your conversation and training context to **the coaching service you connect**. Hosted Woven Coach forwards the request through OpenRouter to the selected model provider. The Apple Health summary and readiness check-ins are included only if you turn on **Share Health context with Coach**.
 - **Share usage & diagnostics** sends privacy-filtered app diagnostics to PostHog. It is **off by default** in TestFlight and App Store builds.
 - Woven has no ads, does not track you across apps or websites, and does not sell or rent personal data.
 
@@ -27,7 +27,7 @@ Woven stores the following in its app container on your device. Some items are a
 - Heart-rate broadcast history, including heart-rate samples, and heart-rate zone settings.
 - Preferences and the AI provider and model you chose.
 
-This data is written with iOS file protection. Woven does not send it to us. The local library, retained legacy broadcast files and app/App Group preference directories containing health data are excluded from device cloud backups. Local-only conversations, feedback and broadcasts not saved to Apple Health cannot be recovered through Woven's iCloud restore or those backups.
+This data is written with iOS file protection. The sharing choices below control which parts leave your device. The local library, retained legacy broadcast files and app/App Group preference directories containing health data are excluded from device cloud backups. Local-only conversations, feedback and broadcasts not saved to Apple Health cannot be recovered through Woven's iCloud restore or those backups.
 
 Widgets, Live Activities and the Watch app can show your heart rate, workout and plan on your Lock Screen, Home Screen and watch face.
 
@@ -67,17 +67,18 @@ You can change Woven's Health access at any time in the Health app or in **Setti
 
 Woven never uses Health data for advertising, marketing or data mining. It shares Health data only in these cases, and only after you choose to:
 
-- **With your AI provider**, when **Share Health context with Coach** is on. See the next section. Apple Health workout identifiers are never sent.
+- **With your selected coaching service and its model provider**, when **Share Health context with Coach** is on. See the next section. Apple Health workout identifiers are never sent.
 - **Over Bluetooth**, when you start a heart-rate broadcast. See "Bluetooth" below.
 
 ## AI coaching providers
 
 The coach runs on an AI provider that **you** connect in **Settings → Coach**:
 
+- **Woven Coach** uses a personal access token issued by the operator of your server. Vercel processes the request, and OpenRouter routes it to the model provider.
 - **ChatGPT plan**: you sign in with your OpenAI account in a secure browser sheet.
 - **OpenAI API, Anthropic, OpenRouter** or a **custom endpoint**: you provide an API key.
 
-Woven asks for your permission before sending any requests to a provider: **Allow requests using my ChatGPT plan**, or **Allow coaching requests to** your API provider. Woven sends requests directly from your device to the provider; they do not pass through any Woven server.
+In Settings → Coach, enable **Allow hosted coaching** and connect your server, or authorize a direct provider. Direct providers receive requests from your device. Hosted Coach receives the same conversation and training context described below, including the Health summary only when you allow sharing. The server uses an account identifier derived from its token configuration. Its Redis database retains each completed reply, any proposed workout or profile change, the date, turn identifier and a request fingerprint for seven days. The twenty most recent full workout proposals are available for download on devices connected to that account. A reply can contain personal details you discussed. Raw prompts and transcripts are processed in memory by the application. Vercel, the database operator, OpenRouter and the underlying provider may process service metadata under their own policies. Local reset or disconnection removes local access. Server results expire independently.
 
 Woven sends the provider the following when you message the coach. It also sends it automatically when you return to the app with a saved plan, a connected provider and changed training data, so the coach can check your plan. Automatic checks don't run with the Demo coach or during a workout.
 
@@ -99,13 +100,13 @@ The provider's own terms and privacy policy govern how it handles this data. Som
 
 The **Demo coach** runs entirely on your device and sends nothing to any provider.
 
-AI providers are independent services. You choose them and use them under your own agreement with them. Woven sends them data only after you connect them and allow requests, and only to provide the coaching you ask for. Review a provider's privacy policy before you connect it, especially a custom endpoint.
+AI providers are independent services. Direct providers use the account you connect. Hosted Coach uses the server operator’s OpenRouter account. Woven sends them data only after you connect them and allow requests, and only to provide the coaching you ask for. Review a provider's privacy policy before you connect it, especially a custom endpoint.
 
 AI output can be wrong. Woven's coach is not medical advice. Check with a doctor before you start or change a training program, especially if you have an injury or a medical condition.
 
 ## Credentials
 
-ChatGPT sign-in tokens and provider API keys are stored in the iOS Keychain on this device only. They are not restored to a different device from a backup. They are sent only to the provider that issued them.
+Hosted Coach access tokens, ChatGPT sign-in tokens and provider API keys are stored in the iOS Keychain on this device only. They are not restored to a different device from a backup. They are sent only to the provider that issued them.
 
 ChatGPT sign-in gives Woven your OpenAI account's email address and account identifier. Woven uses them on the device to show which account is connected and to keep each account's model choice separate. We never receive them.
 
@@ -198,7 +199,7 @@ Woven is not directed to children under 13, or the minimum age in your country. 
 
 ## Your rights
 
-Depending on where you live, you may have rights to access, correct, delete or object to the processing of your personal data. Most Woven data never leaves your device, so you can view, change or erase it directly in the app. For diagnostics held by PostHog on our behalf, contact us using the method below.
+Depending on where you live, you may have rights to access, correct, delete or object to the processing of your personal data. Most Woven data never leaves your device, so you can view, change or erase it directly in the app. For hosted results, contact the operator of the server you connected. For diagnostics held by PostHog on our behalf, contact us using the method below.
 
 ## Changes
 
@@ -211,4 +212,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 9cfb81dc810253ad1735e6fe9094e1d345cef402c360091f0e7e53b30684ba85 -->
+<!-- woven-privacy-sha256: ee9315db1e8f4e1e78537aed255943eaefd447c5b1e7391db4f976e4905b82aa -->
