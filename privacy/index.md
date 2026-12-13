@@ -6,7 +6,7 @@ render_with_liquid: false
 
 # Woven Privacy Policy
 
-Effective November 30, 2026
+Effective December 13, 2026
 
 Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging, an AI training coach and heart-rate broadcasting. It is built by an independent developer ("we", "us"). This policy explains what Woven handles, where that data goes and the choices you have.
 
@@ -74,11 +74,11 @@ Woven never uses Health data for advertising, marketing or data mining. It share
 
 The coach runs on an AI provider that **you** connect in **Settings → Coach**:
 
-- **Woven Coach** uses a personal access token issued by the operator of your server. Vercel processes the request, and OpenRouter routes it to the model provider.
+- **Woven Coach** supports Sign in with Apple on Woven’s server. First-time users need an invitation or a connected personal access token. You can also connect directly with a personal token issued by your server operator. Vercel processes the request, and OpenRouter routes coaching requests to the model provider.
 - **ChatGPT plan**: you sign in with your OpenAI account in a secure browser sheet.
 - **OpenAI API, Anthropic, OpenRouter** or a **custom endpoint**: you provide an API key.
 
-In Settings → Coach, enable **Allow hosted coaching** and connect your server, or authorize a direct provider. Direct providers receive requests from your device. Hosted Coach receives the same conversation and training context described below, including the Health summary only when you allow sharing. The server uses an account identifier derived from its token configuration. Its Redis database retains each completed reply, any proposed workout or profile change, the date, turn identifier and a request fingerprint for seven days. The twenty most recent full workout proposals are available for download on devices connected to that account. A reply can contain personal details you discussed. Raw prompts and transcripts are processed in memory by the application. Vercel, the database operator, OpenRouter and the underlying provider may process service metadata under their own policies. Local reset or disconnection removes local access. Server results expire independently.
+In Settings → Coach, enable **Allow hosted coaching** and connect your server, or authorize a direct provider. Direct providers receive requests from your device. Hosted Coach receives the same conversation and training context described below, including the Health summary only when you allow sharing. The server uses a separate Coach account identifier. Its Upstash Redis database retains each completed reply, any proposed workout or profile change, the date, turn identifier and a request fingerprint for seven days. The twenty most recent full workout proposals are available for download on devices connected to that account. A reply can contain personal details you discussed. Raw prompts and transcripts are processed in memory by the application. Vercel, the database operator, OpenRouter and the underlying provider may process service metadata under their own policies. Local reset or disconnection removes local access. Server results expire independently.
 
 Woven sends the provider the following when you message the coach. It also sends it automatically when you return to the app with a saved plan, a connected provider and changed training data, so the coach can check your plan. Automatic checks don't run with the Demo coach or during a workout.
 
@@ -108,11 +108,13 @@ AI output can be wrong. Woven's coach is not medical advice. Check with a doctor
 
 Hosted Coach access tokens, ChatGPT sign-in tokens and provider API keys are stored in the iOS Keychain on this device only. They are not restored to a different device from a backup. They are sent only to the provider that issued them.
 
+**Sign in with Apple** sends Apple’s signed identity token and a one-time random value to Woven Coach for verification. We don’t request your name or email. We don’t retain the Apple token or forward identity details to the AI model. The device keeps Apple’s app-specific user identifier and a Coach session credential in Keychain. Upstash stores a hash of the Apple identifier with its issuer, linked to your Coach account until deletion. Session credential hashes expire after 30 days, unused invitation hashes after 24 hours, and one-time sign-in checks after ten minutes. Existing personal tokens continue to work until revoked or the account is deleted. Signing in does not enable Health sharing or iCloud sync.
+
 ChatGPT sign-in gives Woven your OpenAI account's email address and account identifier. Woven uses them on the device to show which account is connected and to keep each account's model choice separate. We never receive them.
 
 To remove credentials:
 
-- Use **Disconnect ChatGPT** or **Disconnect provider** in **Settings → Coach**.
+- Use **Sign out**, **Disconnect**, **Disconnect ChatGPT** or **Disconnect provider** in **Settings → Coach**. Signing out ends this device’s Coach session. If the server cannot be reached the local credential is removed and the server session expires separately.
 - Or use **Reset Woven**.
 - You can also revoke access, or delete your API keys, in your provider account.
 
@@ -185,6 +187,10 @@ PostHog is our service provider and processes diagnostics only on our behalf. We
 - We keep diagnostics only as long as they help us diagnose and improve Woven. Woven uses PostHog's free plan, which deletes events automatically after 1 year. If we move to a plan that keeps data longer, we will update this policy first.
 - To ask us to delete your diagnostics, contact us (see below). Include the **Latest diagnostic** ID if you have one; it appears in **Settings → Privacy & diagnostics** after a problem. Because diagnostics are not linked to your identity, we need an identifier like this to find your records.
 
+**Hosted Coach account**
+
+After signing in with Apple, use **Settings → Coach → Delete Coach account** and confirm. This removes your linked identities, active sessions and indexed hosted replies for all devices. Replies created before the account index was introduced that are not in the download list expire within seven days of creation. We keep a closed-account marker so an old personal token cannot reopen the account. Local plans, chats, Apple Health and iCloud data are separate. To remove Woven’s authorization at Apple too, go to **Settings → Apple Account → Sign in with Apple → Woven** on your device. Resetting Woven or signing out is not account deletion.
+
 **AI providers**
 
 Data sent to an AI provider is handled under that provider's retention policies. Use your provider account to manage or delete it. For example, ChatGPT usage can be managed at chatgpt.com.
@@ -212,4 +218,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: ee9315db1e8f4e1e78537aed255943eaefd447c5b1e7391db4f976e4905b82aa -->
+<!-- woven-privacy-sha256: c320dcbd61b43b0c1f0e51ac556bc275da6bb830e38b49c01c6386433d45a987 -->
