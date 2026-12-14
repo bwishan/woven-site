@@ -74,7 +74,7 @@ Woven never uses Health data for advertising, marketing or data mining. It share
 
 The coach runs on an AI provider that **you** connect in **Settings → Coach**:
 
-- **Woven Coach** supports Sign in with Apple on Woven’s server. First-time users need an invitation or a connected personal access token. You can also connect directly with a personal token issued by your server operator. Vercel processes the request, and OpenRouter routes coaching requests to the model provider.
+- **Woven Coach** requires an invitation or a personal access token, separate from signing in to Woven. Vercel processes the request. OpenRouter routes coaching requests to the model provider, such as Google, OpenAI or Anthropic. You can choose a hosted model or let Woven select one. Woven sends your choice with the request and stores it on this device. Changing hosted models turns off Health sharing. Hosted GPT models don’t use your ChatGPT subscription.
 - **ChatGPT plan**: you sign in with your OpenAI account in a secure browser sheet.
 - **OpenAI API, Anthropic, OpenRouter** or a **custom endpoint**: you provide an API key.
 
@@ -108,13 +108,13 @@ AI output can be wrong. Woven's coach is not medical advice. Check with a doctor
 
 Hosted Coach access tokens, ChatGPT sign-in tokens and provider API keys are stored in the iOS Keychain on this device only. They are not restored to a different device from a backup. They are sent only to the provider that issued them.
 
-**Sign in with Apple** sends Apple’s signed identity token and a one-time random value to Woven Coach for verification. We don’t request your name or email. We don’t retain the Apple token or forward identity details to the AI model. The device keeps Apple’s app-specific user identifier and a Coach session credential in Keychain. Upstash stores a hash of the Apple identifier with its issuer, linked to your Coach account until deletion. Session credential hashes expire after 30 days, unused invitation hashes after 24 hours, and one-time sign-in checks after ten minutes. Existing personal tokens continue to work until revoked or the account is deleted. Signing in does not enable Health sharing or iCloud sync.
+**Sign in with Apple** is optional. Signing in creates or opens a Woven account, even if you don’t use hosted coaching. Woven sends Apple’s signed identity token and a one-time random value to Woven’s server for verification. We don’t request your name or email, keep the Apple token or forward identity details to the AI model. The device keeps Apple’s app-specific user identifier and a Woven session credential in Keychain. Upstash stores a hash of the Apple identifier with its issuer, linked to your Woven account until deletion. Redeeming an invitation or linking an existing pilot account connects that identity to the invited account and replaces the basic session. Session credential hashes expire after 30 days, unused invitation hashes after 24 hours, and one-time sign-in checks after ten minutes. Existing personal tokens continue to work until revoked or the account is deleted. Signing in does not enable hosted coaching, Health sharing or iCloud sync.
 
 ChatGPT sign-in gives Woven your OpenAI account's email address and account identifier. Woven uses them on the device to show which account is connected and to keep each account's model choice separate. We never receive them.
 
 To remove credentials:
 
-- Use **Sign out**, **Disconnect**, **Disconnect ChatGPT** or **Disconnect provider** in **Settings → Coach**. Signing out ends this device’s Coach session. If the server cannot be reached the local credential is removed and the server session expires separately.
+- Use **Settings → Woven account → Sign out** for Apple sign-in. If the server cannot be reached the local credential is removed and the server session expires separately. Disconnect personal tokens, ChatGPT or API providers separately in **Settings → Coach**.
 - Or use **Reset Woven**.
 - You can also revoke access, or delete your API keys, in your provider account.
 
@@ -187,9 +187,9 @@ PostHog is our service provider and processes diagnostics only on our behalf. We
 - We keep diagnostics only as long as they help us diagnose and improve Woven. Woven uses PostHog's free plan, which deletes events automatically after 1 year. If we move to a plan that keeps data longer, we will update this policy first.
 - To ask us to delete your diagnostics, contact us (see below). Include the **Latest diagnostic** ID if you have one; it appears in **Settings → Privacy & diagnostics** after a problem. Because diagnostics are not linked to your identity, we need an identifier like this to find your records.
 
-**Hosted Coach account**
+**Woven account**
 
-After signing in with Apple, use **Settings → Coach → Delete Coach account** and confirm. This removes your linked identities, active sessions and indexed hosted replies for all devices. Replies created before the account index was introduced that are not in the download list expire within seven days of creation. We keep a closed-account marker so an old personal token cannot reopen the account. Local plans, chats, Apple Health and iCloud data are separate. To remove Woven’s authorization at Apple too, go to **Settings → Apple Account → Sign in with Apple → Woven** on your device. Resetting Woven or signing out is not account deletion.
+After signing in with Apple, use **Settings → Woven account → Delete Woven account** and confirm. This removes your linked identities, active sessions and indexed hosted replies for all devices. Replies created before the account index was introduced that are not in the download list expire within seven days of creation. For hosted accounts, we keep a closed-account marker so an old personal token cannot reopen the account. Local plans, chats, Apple Health, iCloud and direct provider accounts are separate. To remove Woven’s authorization at Apple too, go to **Settings → Apple Account → Sign in with Apple → Woven** on your device. Resetting Woven or signing out is not account deletion.
 
 **AI providers**
 
@@ -218,4 +218,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: c320dcbd61b43b0c1f0e51ac556bc275da6bb830e38b49c01c6386433d45a987 -->
+<!-- woven-privacy-sha256: a6c43d4dfe457d9661afafbca9bc655596c7462132a6848a4b4e6a4402f7480d -->
