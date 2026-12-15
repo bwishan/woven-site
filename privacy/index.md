@@ -6,7 +6,7 @@ render_with_liquid: false
 
 # Woven Privacy Policy
 
-Effective December 13, 2026
+Effective December 14, 2026
 
 Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging, an AI training coach and heart-rate broadcasting. It is built by an independent developer ("we", "us"). This policy explains what Woven handles, where that data goes and the choices you have.
 
@@ -23,7 +23,7 @@ Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging
 Woven stores the following in its app container on your device. Some items are also stored in its App Group so that its widgets and Live Activities can read them.
 
 - Your training profile: goal, schedule, experience, equipment, available load, limitations and any notes you add.
-- Plans, including weekly focuses and per-side set prescriptions, coach conversations, workout logs (the Journal), readiness check-ins and timers. Your plan weight display preference and the status of a week preparation request stay on this device.
+- Plans, including weekly focuses and per-side set prescriptions, coach conversations, workout logs (the Journal), readiness check-ins and timers. Woven remembers the unit you choose for each exercise. Your weight display choices also go to your paired Watch. Your week preparation status stays on this device.
 - Heart-rate broadcast history, including heart-rate samples, and heart-rate zone settings.
 - Preferences and the AI provider and model you chose.
 
@@ -33,7 +33,7 @@ Widgets, Live Activities and the Watch app can show your heart rate, workout and
 
 ## Optional iCloud training sync
 
-iCloud sync is off until you enable it on each device. Woven uses your private CloudKit database, tied to your iCloud account, to sync confirmed training goals, schedule and equipment, plans, Journal workouts and logged sets, exercise definitions, saved timer templates and the automatic-rest preference. Journal entries can include workout linking and save identifiers; sync never uses them to read or write Apple Health automatically.
+iCloud sync is off until you enable it on each device. Woven uses your private CloudKit database, tied to your iCloud account, to sync confirmed training goals, schedule and equipment, plans, Journal workouts and logged sets, exercise definitions, saved timer templates and the automatic-rest preference. Journal entries can include workout linking and save identifiers. A temporary marker tells other devices when a paired device is still finishing a workout so they can avoid duplicate saves. That marker carries no sensor readings, device identity or permissions. Sync never uses it or the identifiers to read or write Apple Health automatically.
 
 Heart-rate broadcast history, samples, average/maximum heart rate, zone totals and all HR zone settings stay device-local. Conversations, injury/restriction context, personal workout feedback and notes, Health readings and sharing permissions, diagnostic consent, provider choices and credentials do not sync through CloudKit.
 
@@ -49,13 +49,17 @@ With your permission, Woven reads:
 - workouts from the last 14 days, for coaching context; separately, Woven-created workouts in a 90-day history window, with explicit earlier loading when available
 - sleep, resting heart rate, heart rate variability (SDNN), respiratory rate, blood oxygen, sleeping wrist temperature, cardio fitness (VO₂ max) and 1-minute heart-rate recovery, for training context
 
-Woven runs a workout session to collect continuous heart rate, mainly on Apple Watch. It saves a workout to Apple Health only when you choose to save it.
+If you choose **Record workouts** on Apple Watch, Woven runs a HealthKit workout session while you train. With your permission it uses live heart rate and active energy. You can choose **Just log sets** instead, or change the recording choice on your Watch. Recording a training session does not start a Bluetooth broadcast.
+
+When you end a training workout, you can choose whether to save it to Apple Health. Saving is initially selected for a Watch recording. For a phone-only workout you can set a separate default in **Settings → Apple Health**. A phone-only save includes the activity and recorded time. A Watch save can include sensor data. If you turn saving off, Woven discards the Watch workout recording. Apple may still keep sensor readings it collects independently.
+
+You can also save from the Journal. Woven uses a workout identifier to check for an existing Health record before retrying a save or when you check a pending Watch save. This check does not turn on Health sharing with Coach.
 
 **Connect Apple Health** in broadcast history requests read-only workout and heart-rate access. It does not enable coaching sharing or workout writes. Readable Woven workouts appear alongside local broadcasts; Health-only details are derived in memory, not copied into Woven's CloudKit database. Apple independently manages any Health synchronization, and access or sync delays can limit what another device shows. Local listener details and zone totals are available only on the recording device. Explicitly saving an external-sensor broadcast requests heart-rate write access and saves its collected samples.
 
 Woven reads most Health data only when it needs to show it or build coaching context. It keeps these Health-derived values on your device:
 
-- **Workout and broadcast heart rate**: heart-rate samples recorded during a broadcast or workout are saved in your broadcast history, with average and maximum heart rate and time in each zone.
+- **Broadcast heart rate** includes samples, average and maximum heart rate and time in each zone in your local broadcast history. During a training recording Woven shows the latest heart rate in memory on your Watch. It does not copy that stream into your broadcast history.
 - **Heart-rate zones**: when Woven has Health access, it saves your latest Health resting heart rate with its zone settings. If you use Health for your zones, it also saves your preferred Health heart-rate zones.
 - **Link and save**: if you link an Apple Health workout to a planned session, Woven saves that workout's identifier, source app, start time and duration in your Journal entry.
 - **Save to Apple Health**: when you save a Woven workout to Apple Health, Woven records the new Health workout's identifier and activity type in the Journal entry.
@@ -130,7 +134,7 @@ Exercises can include a video link, added by you, by the coach or by a plan. Whe
 
 ## Apple Watch
 
-The Watch app runs workouts and gets heart rate from Apple Health. It exchanges workout and plan data with your paired iPhone using Apple's Watch Connectivity.
+The Watch app runs workouts and gets heart rate and active energy from Apple Health. It exchanges the current workout, exercise selection, edits to sets before and after logging, weight units, timers and recording status with your paired iPhone using Apple's Watch Connectivity. To finish a recording after an interruption, the devices retain workout and recording identifiers, activity type, start and stop times, the save or discard choice and any Health save confirmation. These recovery details stay on the paired devices. Only the temporary marker and the workout link described above can accompany a Journal entry through training sync. If you stop waiting for a Watch that is no longer available, Woven keeps the unconfirmed request on this device so you can check for a matching Health workout later. Completed Journal entries can include the linking identifiers described above.
 
 The Watch app does not contain an analytics SDK. If you turn on diagnostics, it may queue up to 64 diagnostic records for up to 7 days for the iPhone app to send. Turning diagnostics off clears that queue.
 
@@ -218,4 +222,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: a6c43d4dfe457d9661afafbca9bc655596c7462132a6848a4b4e6a4402f7480d -->
+<!-- woven-privacy-sha256: 337061418bde88de784be0bb266f17396590a7acfcd5890316828d179794c269 -->
