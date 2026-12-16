@@ -94,11 +94,15 @@ In Settings → Coach, enable **Allow hosted coaching** and connect your server,
 
 Woven sends the provider the following when you message the coach. It also sends it automatically when you return to the app with a saved plan, a connected provider and changed training data, so the coach can check your plan. Automatic checks don't run with the Demo coach or during a workout.
 
-- up to 30 recent conversation messages, including your messages and the coach's earlier replies
+- up to 12 recent messages. For longer conversations, Woven may include short excerpts from up to six earlier messages you wrote. Your device selects them from the same provider conversation. It excludes older Coach replies from the excerpts and starts a new excerpt history when you confirm your profile
 - your training profile (goal, schedule, experience, equipment, load, limitations, travel and other notes you provide)
 - your current plan, including workouts you have completed in it, and any draft plan
 - your five most recent Journal entries: the exercises and sets you performed, your feedback and timing. For a linked Apple Health workout, this includes the start time and duration logged in the entry
 - today's date
+
+Woven shortens long requests on your device. It may summarize repeated sets or omit workout details to fit the request. This keeps the full conversation and workout records on your device. The shortening step uses no additional AI service.
+
+Coach can propose a recurring training preference. You can confirm, edit or discard it. Confirmed notes are part of the training profile sent with future coaching requests. These free-text notes stay out of Woven Cloud sync. You can edit or remove them in **Settings → Training profile**. Removing a note leaves earlier messages in your conversation.
 
 Only if **Share Health context with Coach** is on, Woven also sends:
 
@@ -233,4 +237,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 22625d894fa195108124e7c9eff0e544e1452dd41c2a1fe060f0a324a722b384 -->
+<!-- woven-privacy-sha256: bab5f3eaaa7c2378bf5b1ccab17845d3e597463089d08f6e571feba2013c7398 -->
