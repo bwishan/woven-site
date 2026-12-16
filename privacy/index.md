@@ -6,7 +6,7 @@ render_with_liquid: false
 
 # Woven Privacy Policy
 
-Effective December 15, 2026
+Effective December 16, 2026
 
 Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging, an AI training coach and heart-rate broadcasting. It is built by an independent developer ("we", "us"). This policy explains what Woven handles, where that data goes and the choices you have.
 
@@ -15,7 +15,7 @@ Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging
 - Your workout library is stored on your devices. When you sign in with Apple, Woven syncs your portable training library to Woven's PostgreSQL database, isolated per account, and stores a minimal non-secret account continuity marker in iCloud Keychain so a fresh install or second device can recognize your account. Connecting Woven Coach sends coaching requests to the server you configure.
 - Apple Health data is read only with your permission. It is never used for advertising, marketing or data mining, and it is never sold.
 - The AI coach sends your conversation and training context to **the coaching service you connect**. Hosted Woven Coach forwards the request through OpenRouter to the selected model provider and can query your synced Woven Cloud library and set history for your signed-in account. The Apple Health summary and readiness check-ins are included only if you turn on **Share Health context with Coach**.
-- **Share usage & diagnostics** sends privacy-filtered app diagnostics to PostHog. It is **off by default** in TestFlight and App Store builds.
+- **Share usage & diagnostics** sends privacy-filtered app and Woven server diagnostics to PostHog. It is **off by default** in TestFlight and App Store builds.
 - Woven has no ads, does not track you across apps or websites, and does not sell or rent personal data.
 
 ## Data stored on your devices
@@ -51,13 +51,15 @@ Apple Health data, heart-rate broadcast history, raw samples, average and maximu
 
 With your permission, Woven reads:
 
-- heart rate, to broadcast it and show it during workouts
+- heart rate, to broadcast it and show readings during workouts and in workout history
 - workouts from the last 14 days, for coaching context; separately, Woven-created workouts in a 90-day history window, with explicit earlier loading when available
 - sleep, resting heart rate, heart rate variability (SDNN), respiratory rate, blood oxygen, sleeping wrist temperature, cardio fitness (VO₂ max) and 1-minute heart-rate recovery, for training context
 
-If you choose **Record workouts** on Apple Watch, Woven runs a HealthKit workout session while you train. With your permission it uses live heart rate and active energy. You can choose **Just log sets** instead, or change the recording choice on your Watch. Recording a training session does not start a Bluetooth broadcast.
+Logging sets on Apple Watch works without Health access. Under **Workout actions → Heart rate**, choose **Start recording** for this workout or turn on **Record future workouts** for automatic recording. With your permission Woven runs a HealthKit workout session to collect live heart rate and active energy. Recording a training session does not start a Bluetooth broadcast.
 
 When you end a training workout, you can choose whether to save it to Apple Health. Saving is initially selected for a Watch recording. For a phone-only workout you can set a separate default in **Settings → Apple Health**. A phone-only save includes the activity and recorded time. A Watch save can include sensor data. If you turn saving off, Woven discards the Watch workout recording. Apple may still keep sensor readings it collects independently.
+
+When you open a workout in the Journal with Health connected or choose **Show heart rate**, Woven looks up that workout in Apple Health, even if it is older than 14 days. It reads the heart-rate samples, summary and zones available for the workout. For a logged workout without attached samples, it can display separate Health readings during the recorded time. It can also show available readings for up to three minutes after the workout. These views are calculated in memory on your device. Woven doesn’t add the readings to Woven Cloud, Coach messages or diagnostics.
 
 You can also save from the Journal. Woven uses a workout identifier to check for an existing Health record before retrying a save or when you check a pending Watch save. This check does not turn on Health sharing with Coach.
 
@@ -118,7 +120,7 @@ AI output can be wrong. Woven's coach is not medical advice. Check with a doctor
 
 Hosted Coach access tokens, ChatGPT sign-in tokens and provider API keys are stored in the iOS Keychain on this device only. They are not restored to a different device from a backup. They are sent only to the provider that issued them.
 
-**Sign in with Apple** is optional. Signing in creates or opens a Woven account and enables Woven Cloud library sync, even if you don’t use hosted coaching. Woven sends Apple’s signed identity token and a one-time random value to Woven’s server for verification. We don’t request your name or email, keep the Apple token or forward identity details to the AI model. The device keeps the Woven session credential in device-only Keychain and writes only the non-secret account continuity marker (Apple’s app-specific user identifier, server origin and timestamp) to iCloud Keychain for fresh-install and cross-device resume. Woven’s PostgreSQL database stores your account record and linked issuer/subject identity until account deletion. Upstash Redis stores expiring session credential hashes (30 days), unused invitation hashes (24 hours) and one-time sign-in checks (ten minutes). Redeeming an invitation or linking an existing pilot account connects that identity to the invited account and replaces the basic session. Existing personal tokens continue to work until revoked or the account is deleted. Signing in does not enable hosted coaching or Health sharing.
+**Sign in with Apple** is optional. Signing in creates or opens a Woven account and enables Woven Cloud library sync, even if you don’t use hosted coaching. Woven sends Apple’s signed identity token and a one-time random value to Woven’s server for verification. We don’t request your name or email, keep the Apple token or forward identity details to the AI model. The device keeps the Woven session credential in device-only Keychain and writes only the non-secret account continuity marker (Apple’s app-specific user identifier, server origin and timestamp) to iCloud Keychain for fresh-install and cross-device resume. Woven’s PostgreSQL database stores your account record and linked issuer/subject identity until account deletion. Upstash Redis keeps the identity mapping and a link to the original library when an invitation upgrades an account. These mappings are removed on account deletion. It also stores expiring session credential hashes (30 days), unused invitation hashes (24 hours) and one-time sign-in checks (ten minutes). Redeeming an invitation or linking an existing pilot account connects that identity to the invited account and replaces the basic session. Existing personal tokens continue to work until revoked or the account is deleted. Signing in does not enable hosted coaching or Health sharing.
 
 ChatGPT sign-in gives Woven your OpenAI account's email address and account identifier. Woven uses them on the device to show which account is connected and to keep each account's model choice separate. We never receive them.
 
@@ -146,21 +148,24 @@ The Watch app does not contain an analytics SDK. If you turn on diagnostics, it 
 
 ## Optional usage and diagnostics (PostHog)
 
-**Share usage & diagnostics** is in the first-run setup and in **Settings → Privacy & diagnostics**. It is off by default in TestFlight and App Store builds. When it is on, the iPhone and iPad app sends diagnostics to [PostHog](https://posthog.com/privacy), our analytics service provider, using PostHog's US cloud. PostHog processes this data on our behalf to help us find and fix problems.
+**Share usage & diagnostics** is in the first-run setup and in **Settings → Privacy & diagnostics**. It is off by default in TestFlight and App Store builds. When it is on, the app and Woven’s servers send diagnostics to [PostHog](https://posthog.com/privacy), our analytics service provider, using PostHog's US cloud. PostHog processes this data on our behalf to help us find and fix problems.
 
 **What it sends**
 
 - App opens, setup completion and fixed-name actions, such as "plan review opened" or "training profile confirmed".
 - Broadcast, relay and Health diagnostics: whether operations succeeded, their timing and categorized errors. Readings are not included.
+- Watch sync diagnostics cover update requests, delivery failures, deferred transfers and whether the Watch applied an update. They exclude workout identifiers, set details and sensor readings.
+- Service requests to Woven’s servers for sign-in, the exercise catalog, library sync and Coach. The server reports the service name, request method, processing stage, status, duration, outcome, a fixed error category when applicable and a random request ID. It excludes the URL, query, headers and request and response content.
+- Cloud sync diagnostics include the step that finished, failed or was deferred, such as checking sign-in, uploading, downloading, applying changes, resolving conflicts or refreshing the catalog. A random operation ID connects each sync or account request with its server calls. Diagnostics exclude account identifiers, library records, sync cursors and error messages.
 - Coach request diagnostics:
-  - stages, timing and HTTP status
+  - whether a request was a conversation turn or an automatic return check, its stages, timing and HTTP status
   - the reply deadline, first response-byte and last stream-event timing, and whether streaming completed
   - stage and idle timing, periodic progress while waiting, app lifecycle transitions during a reply, whether a request is a retry and whether a saved plan exists
   - categorized errors
   - provider request IDs
   - the requested, resolved and returned model names
   - token counts
-  - tool-call outcomes
+  - tool-call outcomes and whether the server corrected or rejected a proposed schedule. The dates and preferred weekdays are excluded.
 - Crash reports: stack traces, app and OS version, and device model.
 - A random installation identifier, plus random IDs for each diagnostic attempt.
 
@@ -176,7 +181,7 @@ Diagnostics may also include coarse operational details: app lifecycle and low-p
 
 Screen recording, session replay, automatic tap capture, surveys and location enrichment are disabled. Like any internet service, PostHog receives your IP address when the app connects. We do not use it to locate or identify you.
 
-Diagnostics are pseudonymous. They are linked to the random installation identifier, not to your name or email. We use them only to operate and improve Woven. We do not use them for advertising and do not combine them with other data to identify you.
+Diagnostics are pseudonymous. The app uses a random installation identifier. When sharing is on, the app tells Woven’s servers to report diagnostics for that request. A random trace ID connects the app’s Coach request to the server’s model and tool calls. The server uses a fresh random identifier for each request and sends no account or installation identifier to PostHog. We use them only to operate and improve Woven. We do not use them for advertising and do not combine them with other data to identify you.
 
 PostHog is our service provider and processes diagnostics only on our behalf. We require service providers that receive Woven data to protect it at least as well as this policy does.
 
@@ -193,7 +198,7 @@ PostHog is our service provider and processes diagnostics only on our behalf. We
 
 **Diagnostics**
 
-- Turning off **Share usage & diagnostics** stops all new uploads immediately. It does not delete data PostHog has already received.
+- Turning off **Share usage & diagnostics** stops new app uploads and disables reporting for new server requests. A server request already underway may finish reporting. It does not delete data PostHog has already received.
 - We keep diagnostics only as long as they help us diagnose and improve Woven. Woven uses PostHog's free plan, which deletes events automatically after 1 year. If we move to a plan that keeps data longer, we will update this policy first.
 - To ask us to delete your diagnostics, contact us (see below). Include the **Latest diagnostic** ID if you have one; it appears in **Settings → Privacy & diagnostics** after a problem. Because diagnostics are not linked to your identity, we need an identifier like this to find your records.
 
@@ -228,4 +233,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 23f7655cd9d34f9f58a036ede6f88fbe4976b341253ce5f78729ecc8835a33f7 -->
+<!-- woven-privacy-sha256: 22aea092695fde56461a86260c82cc0b76566a76e326df79b9907d0dc317ddb1 -->
