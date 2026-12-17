@@ -6,7 +6,7 @@ render_with_liquid: false
 
 # Woven Privacy Policy
 
-Effective December 16, 2026
+Effective December 17, 2026
 
 Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging, an AI training coach and heart-rate broadcasting. It is built by an independent developer ("we", "us"). This policy explains what Woven handles, where that data goes and the choices you have.
 
@@ -24,6 +24,12 @@ Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging
 If you join the waitlist, Vercel processes the signup and Convex stores your email address and the time you first joined. Signing up does not create a Woven account. We don't link the list to workouts, Apple Health, diagnostics or Coach, or subscribe you to a newsletter. The interactive sample workout does not submit your entries.
 
 We keep the list until we send the launch notice or close the waitlist without launching, then delete it. You can ask us to remove your address sooner (see **Contact** below). Deleting an app account does not remove a separate waitlist signup.
+
+## Coach tester invitations
+
+For private Coach testing, a Woven administrator may label an invitation with a tester’s email address. Vercel processes this information and Upstash Redis stores the address, the invitation times and whether the code was used. The label is not matched to the tester’s Apple Account, shared with AI providers, or used to send email automatically. An encrypted copy of the code is available only to the administrator and is removed when redeemed, deleted or after 24 hours. Invitation records are kept for up to 90 days and can be deleted sooner on request.
+
+The private admin site verifies the administrator’s email using Sign in with Apple and keeps an expiring session in a browser cookie. This is separate from native app sign-in, which does not request an email address.
 
 ## Data stored on your devices
 
@@ -233,4 +239,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 5fd41471699acbb265e6fc41398303ab82730bd3e7aa7d0cec40fe8df82f7a8f -->
+<!-- woven-privacy-sha256: 86a34cfdd086f17390bbd2816acda5c453d480e9fbe6a43d0289628cbeefed81 -->
