@@ -6,7 +6,7 @@ render_with_liquid: false
 
 # Woven Privacy Policy
 
-Effective December 17, 2026
+Effective December 18, 2026
 
 Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging, an AI training coach and heart-rate broadcasting. It is built by an independent developer ("we", "us"). This policy explains what Woven handles, where that data goes and the choices you have.
 
@@ -27,7 +27,7 @@ We keep the list until we send the launch notice or close the waitlist without l
 
 ## Coach tester invitations
 
-For private Coach testing, a Woven administrator may label an invitation with a tester’s email address. Vercel processes this information and Upstash Redis stores the address, the invitation times and whether the code was used. The label is not matched to the tester’s Apple Account, shared with AI providers, or used to send email automatically. An encrypted copy of the code is available only to the administrator and is removed when redeemed, deleted or after 24 hours. Invitation records are kept for up to 90 days and can be deleted sooner on request.
+For private Coach testing, a Woven administrator may label an invitation with a tester’s email address. Vercel processes this information and Upstash Redis stores the address, the invitation times and whether the code was used. The label is not matched to the tester’s Apple Account, shared with AI providers, or used to send email automatically. An encrypted copy of the code is available only to the administrator and is removed when redeemed, deleted or after 14 days. Invitation records are kept for up to 90 days and can be deleted sooner on request.
 
 The private admin site verifies the administrator’s email using Sign in with Apple and keeps an expiring session in a browser cookie. This is separate from native app sign-in, which does not request an email address.
 
@@ -129,7 +129,7 @@ AI output can be wrong. Woven's coach is not medical advice. Check with a doctor
 
 Your Woven session credential is stored in the iOS Keychain on this device only. It is not restored to a different device from a backup, and it is sent only to Woven's server.
 
-**Sign in with Apple** sets up Woven on a new device and is required for Woven Coach. Signing in creates or opens a Woven account and enables Woven Cloud library sync, even if you don’t use Woven Coach. If you set up Woven on an earlier version without signing in, you can keep using it on your device and sign in later. Woven sends Apple’s signed identity token and a one-time random value to Woven’s server for verification. We don’t request your name or email, keep the Apple token or forward identity details to the AI model. The device keeps the Woven session credential in device-only Keychain and writes only the non-secret account continuity marker (Apple’s app-specific user identifier, server origin and timestamp) to iCloud Keychain for fresh-install and cross-device resume. Upstash Redis keeps the account record, verified identity mapping and a link to the original library when an invitation upgrades an account. These mappings are removed on account deletion. It also stores expiring session credential hashes (30 days), unused invitation hashes (24 hours) and one-time sign-in checks (ten minutes). If you stop using Sign in with Apple for Woven in your Apple Account settings, or delete your Apple Account, Apple sends Woven a signed notice containing your app-specific identifier, and Woven ends your existing sessions on all devices. This does not delete your Woven Cloud library. To keep the service available, Woven also keeps short-lived request counters keyed by a hash of your account identifier, and limits how much each account can store in Woven Cloud. Redeeming an invitation or linking an existing pilot account connects that identity to the invited account and replaces the basic session. Signing in does not enable Woven Coach or Health sharing.
+**Sign in with Apple** sets up Woven on a new device and is required for Woven Coach. Signing in creates or opens a Woven account and enables Woven Cloud library sync, even if you don’t use Woven Coach. If you set up Woven on an earlier version without signing in, you can keep using it on your device and sign in later. Woven sends Apple’s signed identity token and a one-time random value to Woven’s server for verification. We don’t request your name or email, keep the Apple token or forward identity details to the AI model. The device keeps the Woven session credential in device-only Keychain and writes only the non-secret account continuity marker (Apple’s app-specific user identifier, server origin and timestamp) to iCloud Keychain for fresh-install and cross-device resume. Upstash Redis keeps the account record, verified identity mapping and a link to the original library when an invitation upgrades an account. These mappings are removed on account deletion. It also stores expiring session credential hashes (30 days), unused invitation hashes (14 days) and one-time sign-in checks (ten minutes). If you stop using Sign in with Apple for Woven in your Apple Account settings, or delete your Apple Account, Apple sends Woven a signed notice containing your app-specific identifier, and Woven ends your existing sessions on all devices. This does not delete your Woven Cloud library. To keep the service available, Woven also keeps short-lived request counters keyed by a hash of your account identifier, and limits how much each account can store in Woven Cloud. Redeeming an invitation or linking an existing pilot account connects that identity to the invited account and replaces the basic session. Signing in does not enable Woven Coach or Health sharing.
 
 To remove credentials:
 
@@ -239,4 +239,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 86a34cfdd086f17390bbd2816acda5c453d480e9fbe6a43d0289628cbeefed81 -->
+<!-- woven-privacy-sha256: 32701b512987bda93d42754409e78459889ccf8635a692bb6625983a6902284c -->
