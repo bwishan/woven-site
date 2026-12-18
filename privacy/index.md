@@ -17,17 +17,21 @@ Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging
 - When you allow Woven Coach, it receives your conversation and training context. Woven Coach forwards the request through OpenRouter to the selected model provider and can query your synced Woven Cloud library and set history for your signed-in account. The Apple Health summary and readiness check-ins are included only if you turn on **Share Health context with Coach**.
 - **Share usage & diagnostics** sends privacy-filtered app and Woven server diagnostics to PostHog. It is **off by default** in TestFlight and App Store builds.
 - Woven has no ads, does not track you across apps or websites, and does not sell or rent personal data.
-- The website waitlist is optional. We use your email address only to notify you when Woven launches.
+- The website waitlist is optional. We use the address you give us to send the invitation or launch notice you requested.
 
 ## Website waitlist
 
-If you join the waitlist, Vercel processes the signup and Convex stores your email address and the time you first joined. Signing up does not create a Woven account. We don't link the list to workouts, Apple Health, diagnostics or Coach, or subscribe you to a newsletter. The interactive sample workout does not submit your entries.
+When you join, Vercel processes your signup. Convex stores your email address, when you first joined and whether you requested a Woven Coach invitation. A Woven administrator can review the list and create an invitation when a spot opens. If you signed up only for a launch notice, that choice stays in place unless you request an invitation.
 
-We keep the list until we send the launch notice or close the waitlist without launching, then delete it. You can ask us to remove your address sooner (see **Contact** below). Deleting an app account does not remove a separate waitlist signup.
+Joining does not create an account, grant Coach access or subscribe you to a newsletter. We don’t connect the list to your workouts, Apple Health or diagnostics. The interactive sample workout does not submit your entries.
+
+We delete the list when we finish sending invitations and launch notices or close the waitlist. You can ask us to remove your address and any separate invitation record sooner (see **Contact** below). Deleting an app account does not remove a separate waitlist signup.
 
 ## Coach tester invitations
 
-For private Coach testing, a Woven administrator may label an invitation with a tester’s email address. Vercel processes this information and Upstash Redis stores the address, the invitation times and whether the code was used. The label is not matched to the tester’s Apple Account, shared with AI providers, or used to send email automatically. An encrypted copy of the code is available only to the administrator and is removed when redeemed, deleted or after 14 days. Invitation records are kept for up to 90 days and can be deleted sooner on request.
+When a Woven administrator creates an invitation, Vercel processes your email address. Upstash Redis stores the address, whether the invitation came from the waitlist, invitation times, email sending status and whether the code was used. We keep these records for up to 90 days and can delete them sooner on request. Only the administrator can retrieve the encrypted copy of the code. We remove that copy when the code is redeemed or deleted, or after 14 days.
+
+Creating a code doesn’t send email. If the administrator chooses to email your invitation, Resend processes your address and the message, including the single-use code and its expiration time, to deliver it. We disable open and click tracking. We don’t match your invitation address to your Apple Account or share it with AI providers.
 
 The private admin site verifies the administrator’s email using Sign in with Apple and keeps an expiring session in a browser cookie. This is separate from native app sign-in, which does not request an email address.
 
@@ -239,4 +243,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 32701b512987bda93d42754409e78459889ccf8635a692bb6625983a6902284c -->
+<!-- woven-privacy-sha256: 203d9692d9711972cfd9dbd2f921cae8d052af6ba6591e162bf81733d4d5a90e -->
