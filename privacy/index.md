@@ -115,7 +115,7 @@ Woven Coach is the app's AI coach. You sign in with Apple and allow Woven Coach 
 
 Woven Coach receives the conversation and training context described below, including the Health summary only when you allow sharing, and can query your synced Woven Cloud exercises, saved workout templates and completed set history on the server for your signed-in account so it can reuse tracked movements and program realistic loads. The server uses a separate Coach account identifier. Its Upstash Redis database retains each completed reply, any proposed workout or profile change, the date, turn identifier and a request fingerprint for seven days. The twenty most recent full workout proposals are available for download on devices connected to that account. A reply can contain personal details you discussed. Raw prompts and transcripts are processed in memory by the application. Vercel, Convex, Upstash Redis, OpenRouter and the underlying provider may process service metadata under their own policies. Local reset or turning off Woven Coach removes local access. Server results expire independently, while your synced Woven Cloud library stays until you edit or delete your account.
 
-When you select an item to discuss, the chip identifies the part of your workout or plan you are asking about. Woven keeps unsent text for that item in memory while the window stays open. Sending includes that context, such as the exercise name, day and week, in your message. The selected item identifiers stay with the conversation on your device for review and retry.
+When you select an item to discuss, the chip identifies the part of your workout or plan you are asking about. Woven keeps unsent text for that item in memory while the window stays open. Sending includes that context, such as the exercise name, day and week, in your message. When you ask about a workout on Today, Coach also receives the sets and targets shown there, including a suggested workout or its lighter version before you save it. The selected item identifiers stay with the conversation on your device for review and retry.
 
 Woven sends Woven Coach the following when you message the coach. It also sends it automatically when you return to the app with a saved plan, Woven Coach connected and changed training data, so the coach can check your plan. Automatic checks don't run during a workout.
 
@@ -255,4 +255,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: fcea78c4d248ab7fa0b29d0d9c9a186191e31bdfa5bc400eb5df56e5d867784a -->
+<!-- woven-privacy-sha256: 653bbe362f6332315018c2c38dde8253eca7a07604c4d9b93b5162df3db53465 -->
