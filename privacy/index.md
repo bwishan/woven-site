@@ -29,9 +29,13 @@ We delete the list when we finish sending invitations and launch notices or clos
 
 ## Coach tester invitations
 
-When a Woven administrator creates an invitation, Vercel processes your email address. Upstash Redis stores the address, whether the invitation came from the waitlist, invitation times, email sending status and whether the code was used. We keep these records for up to 90 days and can delete them sooner on request. Only the administrator can retrieve the encrypted copy of the code. We remove that copy when the code is redeemed or deleted, or after 14 days.
+When a Woven administrator invites you to test Coach, Vercel processes your email address. Upstash Redis stores the address, whether the invitation came from the waitlist, invitation times, email sending status, whether the code was used and, if applicable, whether Apple confirmed your addition to Woven’s TestFlight group. We keep these records for up to 90 days and can delete them sooner on request. Only the administrator can retrieve the encrypted copy of the code. We remove that copy when the code is redeemed or deleted, or after 14 days.
 
-Creating a code doesn’t send email. If the administrator chooses to email your invitation, Resend processes your address and the message, including the single-use code and its expiration time, to deliver it. We disable open and click tracking. We don’t match your invitation address to your Apple Account or share it with AI providers.
+For invitations that include TestFlight, we send your email address to Apple through App Store Connect so Apple can add you to Woven’s external testing group and email you a TestFlight invitation. We share the Coach code separately and never send it to TestFlight. We don’t match the invitation address to your Woven sign-in or share it with AI providers. Deleting the Coach invitation leaves your TestFlight membership unchanged. Contact us to request removal from the group.
+
+The private admin page also reads available email addresses from Apple’s external tester list and compares them with recent Coach invitation records. This lets the administrator offer a Coach code to testers added directly in TestFlight. Woven doesn’t save a separate copy of the tester list. Checking the list sends no invitations. To limit guessing, we count short-code attempts for five minutes using a hashed Apple sign-in identifier.
+
+Creating a code never emails the Coach code automatically. If the administrator chooses to email your invitation, Resend processes your address and the message, including the single-use code and its expiration time, to deliver it. We disable open and click tracking.
 
 The private admin site verifies the administrator’s email using Sign in with Apple and keeps an expiring session in a browser cookie. This is separate from native app sign-in, which does not request an email address.
 
@@ -243,4 +247,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 203d9692d9711972cfd9dbd2f921cae8d052af6ba6591e162bf81733d4d5a90e -->
+<!-- woven-privacy-sha256: 84fa375a7e35808abfe3e51a49b7888df36eab6f301bc27726084343f700e263 -->
