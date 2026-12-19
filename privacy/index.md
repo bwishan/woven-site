@@ -21,7 +21,9 @@ Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging
 
 ## Website waitlist
 
-When you join, Vercel processes your signup. Convex stores your email address, when you first joined and whether you requested a Woven Coach invitation. A Woven administrator can review the list and create an invitation when a spot opens. If you signed up only for a launch notice, that choice stays in place unless you request an invitation.
+When you join, Vercel processes your signup. Convex stores your email address, when you first joined, whether you requested a Woven Coach invitation and your separate TestFlight choice and its update time. A Woven administrator can review the list and create an invitation when a spot opens. If you signed up only for a launch notice, that choice stays in place unless you request an invitation.
+
+You can request a Coach invitation without sharing your email with Apple. The optional TestFlight box starts unchecked. If you check it, we may send your address to Apple when we invite you to test Woven. Earlier Coach requests stay Coach-only unless you opt in. To withdraw that choice, submit the form again with the box unchecked or contact us. This stops future enrollment attempts. If you already joined the TestFlight group, contact us to request removal.
 
 Joining does not create an account, grant Coach access or subscribe you to a newsletter. We don’t connect the list to your workouts, Apple Health or diagnostics. The interactive sample workout does not submit your entries.
 
@@ -247,4 +249,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 84fa375a7e35808abfe3e51a49b7888df36eab6f301bc27726084343f700e263 -->
+<!-- woven-privacy-sha256: ea8960e25cf6aba5e30b72e7eecbed08fa4afa7730b1a29e90e3edf178ab0773 -->
