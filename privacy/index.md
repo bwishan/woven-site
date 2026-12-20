@@ -196,7 +196,7 @@ The Watch app does not contain an analytics SDK. If you turn on diagnostics, it 
   - the requested, resolved and returned model names
   - token counts
   - whether a turn came from chat, one-workout feedback, plan feedback, week preparation or an automatic check
-  - model-step and workout-revision attempt counts, fixed rejection categories (including schema field groups, equipment, exercise references and eligibility), whether a proposal was staged, and a categorized final stop reason. Feedback, validation messages, tool payloads and workout or exercise identifiers are excluded.
+  - model-step and workout-revision attempt counts, fixed rejection categories (including schema field groups, equipment, exercise references and eligibility), whether a proposal was staged, whether a model-provider error was retried, and a categorized final stop reason. Feedback, validation messages, tool payloads and workout or exercise identifiers are excluded.
   - tool-call outcomes and whether the server corrected or rejected a proposed schedule. The dates and preferred weekdays are excluded.
 - Crash reports: stack traces, app and OS version, and device model.
 - A random installation identifier, plus random IDs for each diagnostic attempt.
@@ -265,4 +265,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 43c1e6f7c9f1c7d37eb4832f59ac1e7471dcc327883dc4f35111ef7f21bbf1e6 -->
+<!-- woven-privacy-sha256: 079cf2a3ec3ef6e686f1cfc074021a939310138d9906c1396069eee78e7282fa -->
