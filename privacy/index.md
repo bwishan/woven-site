@@ -192,7 +192,7 @@ The Watch app does not contain an analytics SDK. If you turn on diagnostics, it 
   - the reply deadline, first response-byte and last stream-event timing, and whether streaming completed
   - stage and idle timing, periodic progress while waiting, app lifecycle transitions during a reply, whether a request is a retry and whether a saved plan exists
   - categorized errors, such as a message, training context or entire request exceeding its limit, a missing connection, or a change during the review. These categories do not include message text, the training context, or credentials
-  - provider request IDs
+  - provider request IDs and the HTTP status of the last failed model request, when available. The server does not send the provider's error message or response body
   - the requested, resolved and returned model names
   - token counts
   - whether a turn came from chat, one-workout feedback, plan feedback, week preparation or an automatic check
@@ -265,4 +265,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: be096b2b69e8b59c6d36310641eb36cce1d7ef77508f57b11525e2841435b689 -->
+<!-- woven-privacy-sha256: 001186d40841ce52b3cff4f6fea46c8f6ff179b77b4fd85d47d47aac4a62fdf1 -->
