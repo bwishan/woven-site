@@ -6,7 +6,7 @@ render_with_liquid: false
 
 # Woven Privacy Policy
 
-Effective December 19, 2026
+Effective December 20, 2026
 
 Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging, an AI training coach and heart-rate broadcasting. It is built by an independent developer ("we", "us"). This policy explains what Woven handles, where that data goes and the choices you have.
 
@@ -188,10 +188,10 @@ The Watch app does not contain an analytics SDK. If you turn on diagnostics, it 
 - Service requests to Woven’s servers for sign-in, the exercise catalog, library sync and Coach. The server reports the service name, request method, processing stage, status, duration, outcome, a fixed error category when applicable and a random request ID. It excludes the URL, query, headers and request and response content.
 - Cloud sync diagnostics include fixed dependency rejection reasons, coarse source/dependency categories, validation stage, bucketed pending and batch counts, a capped chunk ordinal, whether an earlier chunk succeeded, the trigger (such as local save, foreground, manual sync or scheduled retry), whether the queue changed since its previous rejection, and the recovery outcome. Queue comparisons stay in memory; no record IDs or content hashes are sent. They also include the step that finished, failed or was deferred, such as checking sign-in, uploading, downloading, applying changes, resolving conflicts or refreshing the catalog. A random operation ID connects each sync or account request with its server calls. Diagnostics exclude account identifiers, library records, sync cursors and error messages.
 - Coach request diagnostics:
-  - whether a request was a conversation turn or an automatic return check, its stages, timing and HTTP status
+  - whether a request was a conversation turn or an automatic return check, its stages, timing and HTTP status. The app reports preparing the request, checking credentials, starting the request, reading the reply stream and downloading the result. The server reports receiving a Coach request separately from finishing it
   - the reply deadline, first response-byte and last stream-event timing, and whether streaming completed
   - stage and idle timing, periodic progress while waiting, app lifecycle transitions during a reply, whether a request is a retry and whether a saved plan exists
-  - categorized errors
+  - categorized errors, such as a message, training context or entire request exceeding its limit, a missing connection, or a change during the review. These categories do not include message text, the training context, or credentials
   - provider request IDs
   - the requested, resolved and returned model names
   - token counts
@@ -265,4 +265,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 079cf2a3ec3ef6e686f1cfc074021a939310138d9906c1396069eee78e7282fa -->
+<!-- woven-privacy-sha256: be096b2b69e8b59c6d36310641eb36cce1d7ef77508f57b11525e2841435b689 -->
