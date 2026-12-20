@@ -6,13 +6,13 @@ render_with_liquid: false
 
 # Woven Privacy Policy
 
-Effective December 18, 2026
+Effective December 19, 2026
 
 Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging, an AI training coach and heart-rate broadcasting. It is built by an independent developer ("we", "us"). This policy explains what Woven handles, where that data goes and the choices you have.
 
 ## Summary
 
-- Your workout library is stored on your devices. When you sign in with Apple, Woven queues your portable training library for sync to Woven Cloud, hosted by Convex and isolated per account, and stores a minimal non-secret account continuity marker in iCloud Keychain so a fresh install or second device can recognize your account. Woven Coach is the app's only AI coach. When you allow it, coaching requests go to Woven's server.
+- Your workout library is stored on your devices. When you sign in with Apple or Google, Woven queues your portable training library for sync to Woven Cloud, hosted by Convex and isolated per account. For Apple sign-in, Woven also stores a minimal non-secret account continuity marker in iCloud Keychain so a fresh install or second device can recognize your account. Woven Coach is the app's only AI coach. When you allow it, coaching requests go to Woven's server.
 - Apple Health data is read only with your permission. It is never used for advertising, marketing or data mining, and it is never sold.
 - When you allow Woven Coach, it receives your conversation and training context. Woven Coach forwards the request through OpenRouter to the selected model provider and can query your synced Woven Cloud library and set history for your signed-in account. The Apple Health summary and readiness check-ins are included only if you turn on **Share Health context with Coach**.
 - **Share usage & diagnostics** sends privacy-filtered app and Woven server diagnostics to PostHog. It is **off by default** in TestFlight and App Store builds.
@@ -35,11 +35,11 @@ When a Woven administrator invites you to test Coach, Vercel processes your emai
 
 For invitations that include TestFlight, we send your email address to Apple through App Store Connect so Apple can add you to Woven’s external testing group and email you a TestFlight invitation. We share the Coach code separately and never send it to TestFlight. We don’t match the invitation address to your Woven sign-in or share it with AI providers. Deleting the Coach invitation leaves your TestFlight membership unchanged. Contact us to request removal from the group.
 
-The private admin page also reads available email addresses from Apple’s external tester list and compares them with recent Coach invitation records. This lets the administrator offer a Coach code to testers added directly in TestFlight. Woven doesn’t save a separate copy of the tester list. Checking the list sends no invitations. To limit guessing, we count short-code attempts for five minutes using a hashed Apple sign-in identifier.
+The private admin page also reads available email addresses from Apple’s external tester list and compares them with recent Coach invitation records. This lets the administrator offer a Coach code to testers added directly in TestFlight. Woven doesn’t save a separate copy of the tester list. Checking the list sends no invitations. To limit guessing, we count short-code attempts for five minutes using a hashed sign-in identifier.
 
 Creating a code never emails the Coach code automatically. If the administrator chooses to email your invitation, Resend processes your address and the message, including the single-use code and its expiration time, to deliver it. We disable open and click tracking.
 
-The private admin site verifies the administrator’s email using Sign in with Apple and keeps an expiring session in a browser cookie. This is separate from native app sign-in, which does not request an email address.
+The private admin site verifies the administrator’s email using Sign in with Apple and keeps an expiring session in a browser cookie. This is separate from signing in to the app.
 
 ## Data stored on your devices
 
@@ -56,7 +56,7 @@ Widgets, Live Activities and the Watch app can show your heart rate, workout and
 
 ## Woven Cloud library sync & iCloud account continuity
 
-Woven works offline on your device even if you never sign in. When you sign in with Apple, Woven tries to sync your portable training library to Woven Cloud, hosted by Convex. If the service is unavailable, pending changes stay on your device until they sync. Woven’s server verifies your session and uses a separate, hashed library identifier to keep each account’s records together. Convex receives that identifier, the library records and sync information such as version numbers, operation IDs and timestamps. We also index completed sets there for exercise history. Your Apple identity and session credentials stay with Woven’s sign-in service. The following items can sync.
+Woven works offline on your device even if you never sign in. When you sign in with Apple or Google, Woven tries to sync your portable training library to Woven Cloud, hosted by Convex. If the service is unavailable, pending changes stay on your device until they sync. Woven’s server verifies your session and uses a separate, hashed library identifier to keep each account’s records together. Convex receives that identifier, the library records and sync information such as version numbers, operation IDs and timestamps. We also index completed sets there for exercise history. Your sign-in identity and session credentials stay with Woven’s sign-in service. The following items can sync.
 
 - your confirmed training profile (goals, schedule, experience and equipment)
 - personal exercise definitions and core-exercise overrides (such as custom aliases, cues, video links and default weight increments)
@@ -111,7 +111,7 @@ Woven never uses Health data for advertising, marketing or data mining. It share
 
 ## Woven Coach
 
-Woven Coach is the app's AI coach. You sign in with Apple and allow Woven Coach during setup or in **Settings → Coach**. Some accounts also need an invitation. Until you allow it, Woven sends nothing to Woven Coach, and you can keep planning and logging workouts on your device. Vercel processes the request. OpenRouter routes coaching requests to the model provider, such as Google, OpenAI or Anthropic. You can choose a hosted model or let Woven select one. Woven sends your choice with the request and stores it on this device. Changing hosted models turns off Health sharing.
+Woven Coach is the app's AI coach. You sign in with Apple or Google and allow Woven Coach during setup or in **Settings → Coach**. Some accounts also need an invitation. Until you allow it, Woven sends nothing to Woven Coach, and you can keep planning and logging workouts on your device. Vercel processes the request. OpenRouter routes coaching requests to the model provider, such as Google, OpenAI or Anthropic. You can choose a hosted model or let Woven select one. Woven sends your choice with the request and stores it on this device. Changing hosted models turns off Health sharing.
 
 Woven Coach receives the conversation and training context described below, including the Health summary only when you allow sharing, and can query your synced Woven Cloud exercises, saved workout templates and completed set history on the server for your signed-in account so it can reuse tracked movements and program realistic loads. The server uses a separate Coach account identifier. Its Upstash Redis database retains each completed reply, any proposed workout or profile change, the date, turn identifier and a request fingerprint for seven days. The twenty most recent full workout proposals are available for download on devices connected to that account. A reply can contain personal details you discussed. Raw prompts and transcripts are processed in memory by the application. Vercel, Convex, Upstash Redis, OpenRouter and the underlying provider may process service metadata under their own policies. Local reset or turning off Woven Coach removes local access. Server results expire independently, while your synced Woven Cloud library stays until you edit or delete your account.
 
@@ -145,11 +145,19 @@ AI output can be wrong. Woven's coach is not medical advice. Check with a doctor
 
 Your Woven session credential is stored in the iOS Keychain on this device only. It is not restored to a different device from a backup, and it is sent only to Woven's server.
 
-**Sign in with Apple** sets up Woven on a new device and is required for Woven Coach. Signing in creates or opens a Woven account and enables Woven Cloud library sync, even if you don’t use Woven Coach. If you set up Woven on an earlier version without signing in, you can keep using it on your device and sign in later. Woven sends Apple’s signed identity token and a one-time random value to Woven’s server for verification. We don’t request your name or email, keep the Apple token or forward identity details to the AI model. The device keeps the Woven session credential in device-only Keychain and writes only the non-secret account continuity marker (Apple’s app-specific user identifier, server origin and timestamp) to iCloud Keychain for fresh-install and cross-device resume. Upstash Redis keeps the account record, verified identity mapping and a link to the original library when an invitation upgrades an account. These mappings are removed on account deletion. It also stores expiring session credential hashes (30 days), unused invitation hashes (14 days) and one-time sign-in checks (ten minutes). If you stop using Sign in with Apple for Woven in your Apple Account settings, or delete your Apple Account, Apple sends Woven a signed notice containing your app-specific identifier, and Woven ends your existing sessions on all devices. This does not delete your Woven Cloud library. To keep the service available, Woven also keeps short-lived request counters keyed by a hash of your account identifier, and limits how much each account can store in Woven Cloud. Redeeming an invitation or linking an existing pilot account connects that identity to the invited account and replaces the basic session. Signing in does not enable Woven Coach or Health sharing.
+**Sign in with Apple or Google** opens WorkOS, which handles sign-in for Woven. WorkOS receives information from the provider you choose, which can include your name, email address and provider account identifier. Woven sends a one-time code, a matching verification value and its client ID to WorkOS. Woven checks the sign-in method and email verification status. For Apple, the server also requests the identities associated with your WorkOS profile to find your Apple identifier. Woven discards the profile and provider tokens after verification. We don’t send workouts, Apple Health data or Coach conversations to WorkOS, or sign-in details to the AI model.
+
+Choose Apple to restore a library created with Apple on an earlier version. Older versions send Apple’s signed identity token and a one-time value directly to Woven for verification. Both paths look up the same Apple identifier. Google uses a separate Woven account even if your email matches. Signing in enables Woven Cloud sync. It does not enable Woven Coach or Health sharing.
+
+The app stores a sign-in identifier with your device-only session and in the local sync record so your library stays connected to the same account. This is your app-specific Apple identifier or a value derived from your WorkOS user ID for Google. When you sign in again, the app may send a hash of this identifier to Woven to prevent an account mix-up. Only Apple sign-in writes the iCloud Keychain hint described above.
+
+Upstash Redis keeps a hashed identity mapping, the account record and a link to the original library when an invitation upgrades an account. Deletion removes these mappings. Redis also stores session credential hashes for 30 days, unused invitation hashes for 14 days, one-time sign-in checks for ten minutes and short-lived request counters. If Apple sends a signed revocation or account deletion notice, Woven ends sessions for that Apple identity issued before the event. This does not delete your library.
+
+Signing out of Woven ends the current Woven session. Signing out of WorkOS does not end Woven sessions, which expire after 30 days. Deleting the Woven account removes the link and ends its Woven sessions. It does not delete the WorkOS user profile. Contact us for help removing that profile.
 
 To remove credentials:
 
-- Use **Settings → Woven account → Sign out** for Apple sign-in. If the server cannot be reached the local credential is removed and the server session expires separately.
+- Use **Settings → Woven account → Sign out**. If the server cannot be reached the local credential is removed and the server session expires separately.
 - Or use **Reset Woven**.
 
 ## Bluetooth
@@ -178,7 +186,7 @@ The Watch app does not contain an analytics SDK. If you turn on diagnostics, it 
 - Broadcast, relay and Health diagnostics: whether operations succeeded, their timing and categorized errors. Readings are not included.
 - Watch sync diagnostics cover update requests, delivery failures, deferred transfers and whether the Watch applied an update. They exclude workout identifiers, set details and sensor readings.
 - Service requests to Woven’s servers for sign-in, the exercise catalog, library sync and Coach. The server reports the service name, request method, processing stage, status, duration, outcome, a fixed error category when applicable and a random request ID. It excludes the URL, query, headers and request and response content.
-- Cloud sync diagnostics include the step that finished, failed or was deferred, such as checking sign-in, uploading, downloading, applying changes, resolving conflicts or refreshing the catalog. A random operation ID connects each sync or account request with its server calls. Diagnostics exclude account identifiers, library records, sync cursors and error messages.
+- Cloud sync diagnostics include fixed dependency rejection reasons, coarse source/dependency categories, validation stage, bucketed pending and batch counts, a capped chunk ordinal, whether an earlier chunk succeeded, the trigger (such as local save, foreground, manual sync or scheduled retry), whether the queue changed since its previous rejection, and the recovery outcome. Queue comparisons stay in memory; no record IDs or content hashes are sent. They also include the step that finished, failed or was deferred, such as checking sign-in, uploading, downloading, applying changes, resolving conflicts or refreshing the catalog. A random operation ID connects each sync or account request with its server calls. Diagnostics exclude account identifiers, library records, sync cursors and error messages.
 - Coach request diagnostics:
   - whether a request was a conversation turn or an automatic return check, its stages, timing and HTTP status
   - the reply deadline, first response-byte and last stream-event timing, and whether streaming completed
@@ -187,6 +195,8 @@ The Watch app does not contain an analytics SDK. If you turn on diagnostics, it 
   - provider request IDs
   - the requested, resolved and returned model names
   - token counts
+  - whether a turn came from chat, one-workout feedback, plan feedback, week preparation or an automatic check
+  - model-step and workout-revision attempt counts, fixed rejection categories (including schema field groups, equipment, exercise references and eligibility), whether a proposal was staged, and a categorized final stop reason. Feedback, validation messages, tool payloads and workout or exercise identifiers are excluded.
   - tool-call outcomes and whether the server corrected or rejected a proposed schedule. The dates and preferred weekdays are excluded.
 - Crash reports: stack traces, app and OS version, and device model.
 - A random installation identifier, plus random IDs for each diagnostic attempt.
@@ -226,7 +236,7 @@ PostHog is our service provider and processes diagnostics only on our behalf. We
 
 **Woven account**
 
-After signing in with Apple, use **Settings → Woven account → Delete Woven account** and confirm. This permanently deletes your Woven Cloud training library (confirmed profile, personal exercise definitions and overrides, saved workout templates, plans, Journal workouts, logged sets and saved timers), your account identity links, active sessions and Coach mailbox entries for all devices, and removes the local iCloud Keychain continuity marker. Replies created before the account index was introduced that are not in the download list expire within seven days of creation. Convex retains a closed-library marker with the hashed library identifier to reject late uploads. For hosted accounts, Upstash Redis keeps a closed-account marker so an old personal token cannot reopen the account. Local plans, chats and Apple Health are separate. To remove Woven’s authorization at Apple too, go to **Settings → Apple Account → Sign in with Apple → Woven** on your device. Resetting Woven or signing out is not account deletion.
+After signing in, use **Settings → Woven account → Delete Woven account** and confirm. This permanently deletes your Woven Cloud training library (confirmed profile, personal exercise definitions and overrides, saved workout templates, plans, Journal workouts, logged sets and saved timers), your account identity links, active sessions and Coach mailbox entries for all devices, and removes the matching Apple account marker from iCloud Keychain. Replies created before the account index was introduced that are not in the download list expire within seven days of creation. Convex retains a closed-library marker with the hashed library identifier to reject late uploads. For hosted accounts, Upstash Redis keeps a closed-account marker so an old personal token cannot reopen the account. Local plans, chats and Apple Health are separate. To remove Woven’s authorization at Apple too, go to **Settings → Apple Account → Sign in with Apple → Woven** on your device. Resetting Woven or signing out is not account deletion.
 
 **Woven Coach**
 
@@ -255,4 +265,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 653bbe362f6332315018c2c38dde8253eca7a07604c4d9b93b5162df3db53465 -->
+<!-- woven-privacy-sha256: 43c1e6f7c9f1c7d37eb4832f59ac1e7471dcc327883dc4f35111ef7f21bbf1e6 -->
