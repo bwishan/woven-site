@@ -6,7 +6,7 @@ render_with_liquid: false
 
 # Woven Privacy Policy
 
-Effective December 20, 2026
+Effective December 22, 2026
 
 Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging, an AI training coach and heart-rate broadcasting. It is built by an independent developer ("we", "us"). This policy explains what Woven handles, where that data goes and the choices you have.
 
@@ -56,7 +56,15 @@ Widgets, Live Activities and the Watch app can show your heart rate, workout and
 
 ## Woven Cloud library sync & iCloud account continuity
 
-Woven works offline on your device even if you never sign in. When you sign in with Apple or Google, Woven tries to sync your portable training library to Woven Cloud, hosted by Convex. If the service is unavailable, pending changes stay on your device until they sync. Woven’s server verifies your session and uses a separate, hashed library identifier to keep each account’s records together. Convex receives that identifier, the library records and sync information such as version numbers, operation IDs and timestamps. We also index completed sets there for exercise history. Your sign-in identity and session credentials stay with Woven’s sign-in service. The following items can sync.
+Woven works offline on your device even if you never sign in. When you sign in with Apple or Google, Woven tries to sync your portable training library to Woven Cloud, hosted by Convex. If the service is unavailable, pending changes stay on your device until they sync. Woven’s server verifies your session and uses a separate, hashed library identifier to keep each account’s records together. Convex receives that identifier, the library records and sync information such as version numbers, operation IDs and timestamps.
+
+When a deletion syncs, Convex marks the item as deleted but keeps the last synced copy, if any. If your device sends a new copy with the deletion, Convex keeps that copy instead. Your devices can still receive the deleted item’s content during sync. Convex keeps that content until another sync replaces it or you delete your Woven account.
+
+Convex also keeps a receipt for each sync change it applies until you delete your Woven account. The receipt records when Convex applied the change, its sequence number in your library, the hashed library identifier, the operation ID and the item’s type, ID and new version number. Some exercise IDs include all or part of the exercise name. The receipt does not contain the rest of the item’s content. If your device retries the same operation, the receipt prevents the change from being applied twice.
+
+We index completed sets separately in Convex for exercise history. When a workout deletion syncs, Convex removes that workout’s entries from this index.
+
+Your sign-in identity and session credentials stay with Woven’s sign-in service. The following items can sync.
 
 - your confirmed training profile (goals, schedule, experience and equipment)
 - personal exercise definitions and core-exercise overrides (such as custom aliases, cues, video links and default weight increments)
@@ -68,7 +76,7 @@ iCloud is no longer used to sync workouts. Instead, when you sign in with Apple,
 
 Apple Health data, heart-rate broadcast history, raw samples, average and maximum heart rate, zone totals and all HR zone settings, Health permissions, sign-in credentials, and (by default) coach chat transcripts, injury/medical restriction notes and personal workout feedback remain device-local and are never uploaded to Woven Cloud or iCloud. (Health context is still sent to Coach only per-turn when **Share Health context with Coach** is explicitly enabled.)
 
-**Delete Woven account** in **Settings → Woven account** permanently deletes your Woven Cloud training library, account identity links, active sessions and Coach mailbox entries across all devices. **Settings → Reset Woven** erases only the device's local copy and does not delete your Woven Cloud library or your Apple Health records.
+**Delete Woven account** in **Settings → Woven account** permanently deletes your Woven Cloud training library (including copies of deleted items), sync receipts, account identity links, active sessions and Coach mailbox entries across all devices. Convex keeps a closed-library marker with the hashed library identifier to reject late uploads. **Settings → Reset Woven** erases only the device's local copy and does not delete your Woven Cloud library or your Apple Health records.
 
 ## Apple Health
 
@@ -236,7 +244,7 @@ PostHog is our service provider and processes diagnostics only on our behalf. We
 
 **Woven account**
 
-After signing in, use **Settings → Woven account → Delete Woven account** and confirm. This permanently deletes your Woven Cloud training library (confirmed profile, personal exercise definitions and overrides, saved workout templates, plans, Journal workouts, logged sets and saved timers), your account identity links, active sessions and Coach mailbox entries for all devices, and removes the matching Apple account marker from iCloud Keychain. Replies created before the account index was introduced that are not in the download list expire within seven days of creation. Convex retains a closed-library marker with the hashed library identifier to reject late uploads. For hosted accounts, Upstash Redis keeps a closed-account marker so an old personal token cannot reopen the account. Local plans, chats and Apple Health are separate. To remove Woven’s authorization at Apple too, go to **Settings → Apple Account → Sign in with Apple → Woven** on your device. Resetting Woven or signing out is not account deletion.
+After signing in, use **Settings → Woven account → Delete Woven account** and confirm. This permanently deletes your Woven Cloud training library (confirmed profile, personal exercise definitions and overrides, saved workout templates, plans, Journal workouts, logged sets and saved timers), sync receipts, account identity links, active sessions and Coach mailbox entries for all devices, and removes the matching Apple account marker from iCloud Keychain. Replies created before the account index was introduced that are not in the download list expire within seven days of creation. Convex retains a closed-library marker with the hashed library identifier to reject late uploads. For hosted accounts, Upstash Redis keeps a closed-account marker so an old personal token cannot reopen the account. Local plans, chats and Apple Health are separate. To remove Woven’s authorization at Apple too, go to **Settings → Apple Account → Sign in with Apple → Woven** on your device. Resetting Woven or signing out is not account deletion.
 
 **Woven Coach**
 
@@ -265,4 +273,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 001186d40841ce52b3cff4f6fea46c8f6ff179b77b4fd85d47d47aac4a62fdf1 -->
+<!-- woven-privacy-sha256: 513ba48c803f4d4f208b23e507302562971ccad0ffa1fd125c9254d74c8f1893 -->
