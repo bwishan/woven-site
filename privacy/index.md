@@ -121,6 +121,8 @@ Woven never uses Health data for advertising, marketing or data mining. It share
 
 Woven Coach is the app's AI coach. You sign in with Apple or Google and allow Woven Coach during setup or in **Settings → Coach**. Some accounts also need an invitation. Until you allow it, Woven sends nothing to Woven Coach, and you can keep planning and logging workouts on your device. Vercel processes the request. OpenRouter routes coaching requests to the model provider, such as Google, OpenAI or Anthropic. You can choose a hosted model or let Woven select one. Woven sends your choice with the request and stores it on this device. Changing hosted models turns off Health sharing.
 
+If you let Woven select the model and a workout request fails before Coach shows a reply or starts using tools, Woven may send the same request once to a different model provider through OpenRouter. This includes the same Health context if you chose to share it. If you chose a specific model, Woven does not switch models.
+
 Woven Coach receives the conversation and training context described below, including the Health summary only when you allow sharing, and can query your synced Woven Cloud exercises, saved workout templates and completed set history on the server for your signed-in account so it can reuse tracked movements and program realistic loads. The server uses a separate Coach account identifier. Its Upstash Redis database retains each completed reply, any proposed workout or profile change, the date, turn identifier and a request fingerprint for seven days. The twenty most recent full workout proposals are available for download on devices connected to that account. A reply can contain personal details you discussed. Raw prompts and transcripts are processed in memory by the application. Vercel, Convex, Upstash Redis, OpenRouter and the underlying provider may process service metadata under their own policies. Local reset or turning off Woven Coach removes local access. Server results expire independently, while your synced Woven Cloud library stays until you edit or delete your account.
 
 When you select an item to discuss, the chip identifies the part of your workout or plan you are asking about. Woven keeps unsent text for that item in memory while the window stays open. Sending includes that context, such as the exercise name, day and week, in your message. When you ask about a workout on Today, Coach also receives the sets and targets shown there, including a suggested workout or its lighter version before you save it. The selected item identifiers stay with the conversation on your device for review and retry.
@@ -201,7 +203,7 @@ The Watch app does not contain an analytics SDK. If you turn on diagnostics, it 
   - stage and idle timing, periodic progress while waiting, app lifecycle transitions during a reply, whether a request is a retry and whether a saved plan exists
   - categorized errors, such as a message, training context or entire request exceeding its limit, a missing connection, or a change during the review. These categories do not include message text, the training context, or credentials
   - provider request IDs and the HTTP status of the last failed model request, when available. The server does not send the provider's error message or response body
-  - the requested, resolved and returned model names
+  - the requested, resolved and returned model names and, for automatic workout requests in the pilot, whether Coach stayed on the pilot route or switched to the default route
   - token counts
   - whether a turn came from chat, one-workout feedback, plan feedback, week preparation or an automatic check
   - model-step and workout-revision attempt counts, fixed rejection categories (including schema field groups, equipment, exercise references and eligibility), whether a proposal was staged, whether a model-provider error was retried, and a categorized final stop reason. Feedback, validation messages, tool payloads and workout or exercise identifiers are excluded.
@@ -273,4 +275,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 513ba48c803f4d4f208b23e507302562971ccad0ffa1fd125c9254d74c8f1893 -->
+<!-- woven-privacy-sha256: 624584e2a465fc98d6e2f958d76e4557252dc706da7e5dafc20e26932e6ed8b3 -->
