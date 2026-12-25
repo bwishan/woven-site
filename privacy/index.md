@@ -49,6 +49,7 @@ Woven stores the following in its app container on your device. Some items are a
 - Personal exercise definitions and core-exercise overrides, saved workout templates, plans (including weekly focuses and per-side set prescriptions), coach conversations, workout logs (the Journal), readiness check-ins and timers. Woven remembers the unit you choose for each exercise. Your weight display choices also go to your paired Watch. Your week preparation status stays on this device.
 - Woven may keep extra copies of a workout, including its notes and Health link, so that syncing can't erase work you logged. These copies never sync. **Reset Woven** erases them. If you reset in an older build that doesn't know about them, they stay hidden on the device until you reset again in a newer one.
 - Heart-rate broadcast history, including heart-rate samples, and heart-rate zone settings.
+- For your latest Coach replies, whether your Health readings were available to Coach and, if you share diagnostics, the diagnostic IDs of those requests. We use these to prepare a feedback report if you want to send one. Signing out, deleting your Woven account or **Reset Woven** erases them.
 - Preferences, your Woven Coach consent and the hosted model you chose.
 
 This data is written with iOS file protection. The sharing choices below control which parts leave your device. The local library, retained legacy broadcast files and app/App Group preference directories containing health data are excluded from device cloud backups. Conversations, injury notes, personal workout feedback and broadcasts not saved to Apple Health cannot be recovered through Woven Cloud sync or those backups. You can include conversation excerpts in a feedback report.
@@ -286,4 +287,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 7a6f3b03ceb3f421c05efe449237dcad497800fb98023a1a429ec0b967122cd2 -->
+<!-- woven-privacy-sha256: fbd601f36f4bf73ae4076b19cfaf9b9d05241d492af763aa3a22919a59a94198 -->
