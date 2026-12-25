@@ -6,7 +6,7 @@ render_with_liquid: false
 
 # Woven Privacy Policy
 
-Effective December 22, 2026
+Effective December 24, 2026
 
 Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging, an AI training coach and heart-rate broadcasting. It is built by an independent developer ("we", "us"). This policy explains what Woven handles, where that data goes and the choices you have.
 
@@ -47,6 +47,7 @@ Woven stores the following in its app container on your device. Some items are a
 
 - Your training profile: goal, schedule, experience, equipment, available load, limitations and any notes you add.
 - Personal exercise definitions and core-exercise overrides, saved workout templates, plans (including weekly focuses and per-side set prescriptions), coach conversations, workout logs (the Journal), readiness check-ins and timers. Woven remembers the unit you choose for each exercise. Your weight display choices also go to your paired Watch. Your week preparation status stays on this device.
+- Woven may keep extra copies of a workout, including its notes and Health link, so that syncing can't erase work you logged. These copies never sync. **Reset Woven** erases them. If you reset in an older build that doesn't know about them, they stay hidden on the device until you reset again in a newer one.
 - Heart-rate broadcast history, including heart-rate samples, and heart-rate zone settings.
 - Preferences, your Woven Coach consent and the hosted model you chose.
 
@@ -275,4 +276,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 624584e2a465fc98d6e2f958d76e4557252dc706da7e5dafc20e26932e6ed8b3 -->
+<!-- woven-privacy-sha256: 8354f82e372491ea0b9e7dfb3b6801477b0913ccec922e63322d1a5b34d64932 -->
