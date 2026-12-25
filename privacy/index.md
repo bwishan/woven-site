@@ -124,7 +124,7 @@ Woven Coach is the app's AI coach. You sign in with Apple or Google and allow Wo
 
 If you let Woven select the model and a workout request fails before Coach shows a reply or starts using tools, Woven may send the same request once to a different model provider through OpenRouter. This includes the same Health context if you chose to share it. If you chose a specific model, Woven does not switch models.
 
-Woven Coach receives the conversation and training context described below, including the Health summary only when you allow sharing, and can query your synced Woven Cloud exercises, saved workout templates and completed set history on the server for your signed-in account so it can reuse tracked movements and program realistic loads. The server uses a separate Coach account identifier. Its Upstash Redis database retains each completed reply, any proposed workout or profile change, the date, turn identifier and a request fingerprint for seven days. The twenty most recent full workout proposals are available for download on devices connected to that account. A reply can contain personal details you discussed. Raw prompts and transcripts are processed in memory by the application. Vercel, Convex, Upstash Redis, OpenRouter and the underlying provider may process service metadata under their own policies. Local reset or turning off Woven Coach removes local access. Server results expire independently, while your synced Woven Cloud library stays until you edit or delete your account.
+Woven Coach receives the conversation and training context described below, including the Health summary only when you allow sharing, and can query your synced Woven Cloud exercises, saved workout templates and completed set history on the server for your signed-in account so it can reuse tracked movements and program realistic loads. The server uses a separate Coach account identifier. Its Upstash Redis database retains each completed reply, any proposed workout or profile change or feedback draft, the date, turn identifier and a request fingerprint for seven days. The twenty most recent full workout proposals are available for download on devices connected to that account. A reply can contain personal details you discussed. Raw prompts and transcripts are processed in memory by the application. Vercel, Convex, Upstash Redis, OpenRouter and the underlying provider may process service metadata under their own policies. Local reset or turning off Woven Coach removes local access. Server results expire independently, while your synced Woven Cloud library stays until you edit or delete your account.
 
 When you select an item to discuss, the chip identifies the part of your workout or plan you are asking about. Woven keeps unsent text for that item in memory while the window stays open. Sending includes that context, such as the exercise name, day and week, in your message. When you ask about a workout on Today, Coach also receives the sets and targets shown there, including a suggested workout or its lighter version before you save it. The selected item identifiers stay with the conversation on your device for review and retry.
 
@@ -218,7 +218,7 @@ The Watch app does not contain an analytics SDK. If you turn on diagnostics, it 
   - token counts
   - whether a turn came from chat, one-workout feedback, plan feedback, week preparation or an automatic check
   - model-step and workout-revision attempt counts, fixed rejection categories (including schema field groups, equipment, exercise references and eligibility), whether a proposal was staged, whether a model-provider error was retried, and a categorized final stop reason. Feedback, validation messages, tool payloads and workout or exercise identifiers are excluded.
-  - tool-call outcomes and whether the server corrected or rejected a proposed schedule. The dates and preferred weekdays are excluded.
+  - tool names and outcomes, including whether Coach drafted feedback, and whether the server corrected or rejected a proposed schedule. The dates and preferred weekdays are excluded.
 - Crash reports: stack traces, app and OS version, and device model.
 - A random installation identifier, plus random IDs for each diagnostic attempt.
 
@@ -286,4 +286,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 3901b98d8e03ea70851ce77182307b05011eae1ffc0460928026063441a98f43 -->
+<!-- woven-privacy-sha256: 7a6f3b03ceb3f421c05efe449237dcad497800fb98023a1a429ec0b967122cd2 -->
