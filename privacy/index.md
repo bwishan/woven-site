@@ -6,7 +6,7 @@ render_with_liquid: false
 
 # Woven Privacy Policy
 
-Effective December 25, 2026
+Effective December 27, 2026
 
 Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging, an AI training coach and heart-rate broadcasting. It is built by an independent developer ("we", "us"). This policy explains what Woven handles, where that data goes and the choices you have.
 
@@ -129,7 +129,7 @@ Woven Coach receives the conversation and training context described below, incl
 
 When you select an item to discuss, the chip identifies the part of your workout or plan you are asking about. Woven keeps unsent text for that item in memory while the window stays open. Sending includes that context, such as the exercise name, day and week, in your message. When you ask about a workout on Today, Coach also receives the sets and targets shown there, including a suggested workout or its lighter version before you save it. The selected item identifiers stay with the conversation on your device for review and retry.
 
-Woven sends Woven Coach the following when you message the coach. It also sends it automatically when you return to the app with a saved plan, Woven Coach connected and changed training data, so the coach can check your plan. Automatic checks don't run during a workout.
+Woven sends Woven Coach the following when you message the coach or ask it for a workout. It also sends it automatically when you return to the app with a saved plan, Woven Coach connected and changed training data, so the coach can check your plan. Automatic checks don't run during a workout.
 
 - up to 12 recent messages. For longer conversations, Woven may include short excerpts from up to six earlier messages you wrote. Your device selects them from the same conversation. It excludes older Coach replies from the excerpts and starts a new excerpt history when you confirm your profile
 - your training profile (goal, schedule, experience, equipment, load, limitations, travel and other notes you provide)
@@ -287,4 +287,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: fbd601f36f4bf73ae4076b19cfaf9b9d05241d492af763aa3a22919a59a94198 -->
+<!-- woven-privacy-sha256: 223aa064007afbd4ae6d4bc329db123a86a666538fc79a35b496bcce34653499 -->
