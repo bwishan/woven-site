@@ -6,7 +6,7 @@ render_with_liquid: false
 
 # Woven Privacy Policy
 
-Effective December 27, 2026
+Effective December 28, 2026
 
 Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging, an AI training coach and heart-rate broadcasting. It is built by an independent developer ("we", "us"). This policy explains what Woven handles, where that data goes and the choices you have.
 
@@ -74,18 +74,20 @@ Your sign-in identity and session credentials stay with Woven’s sign-in servic
 - Journal workouts and logged sets (including optional workout linking/save identifiers and a temporary marker telling other devices when a paired device is still finishing a workout so they avoid duplicate Apple Health saves; that marker carries no sensor readings, device identity or permissions, and sync never uses it or the identifiers to read or write Apple Health automatically)
 - saved timer templates and the automatic-rest preference
 
+If you turn on **Import workouts** in **Settings → Apple Health**, Woven copies workouts that other apps and devices saved to Apple Health to Woven Cloud, so you can see them on all your devices. The first time, that covers the last 14 days. After that, it covers new ones. We store only the type of workout, when it started, how long it took, the app or kind of device it came from, and its Apple Health ID. These workouts never go to iCloud. Each device has its own switch. Turning it off stops new imports from that device and keeps the ones you already have. If you delete an imported workout in Apple Health while the import is on, we remove it the next time Woven syncs and keep only its ID so that it doesn't come back.
+
 iCloud is no longer used to sync workouts. Instead, when you sign in with Apple, Woven writes a minimal, non-secret account continuity marker to iCloud Keychain (Apple's app-scoped user identifier, the configured Woven server origin and a timestamp). On a fresh install or second device, Woven checks that marker with Apple's Sign in with Apple authorization state so you can confirm and resume your Woven library without repeating setup. Each device still mints its own separate Woven session credential, so signing out on one device does not sign out your other devices. Apple operates iCloud Keychain under its own terms and privacy policy.
 
-Apple Health data, heart-rate broadcast history, raw samples, average and maximum heart rate, zone totals and all HR zone settings, Health permissions, sign-in credentials, and (by default) coach chat transcripts, injury/medical restriction notes and personal workout feedback are excluded from library sync and iCloud. Feedback reports are separate from your library and may include messages you choose to send. (Health context is still sent to Coach only per-turn when **Share Health context with Coach** is explicitly enabled.)
+Other Apple Health data, heart-rate broadcast history, raw samples, average and maximum heart rate, zone totals and all HR zone settings, Health permissions, sign-in credentials, and (by default) coach chat transcripts, injury/medical restriction notes and personal workout feedback are excluded from library sync and iCloud. Feedback reports are separate from your library and may include messages you choose to send. (Health context is still sent to Coach only per-turn when **Share Health context with Coach** is explicitly enabled.)
 
-**Delete Woven account** in **Settings → Woven account** permanently deletes your Woven Cloud training library (including copies of deleted items), sync receipts, account identity links, active sessions, feedback and bug reports and Coach mailbox entries across all devices. Convex keeps a closed-library marker with the hashed library identifier to reject late uploads. **Settings → Reset Woven** erases only the device's local copy and does not delete your Woven Cloud library or your Apple Health records.
+**Delete Woven account** in **Settings → Woven account** permanently deletes your Woven Cloud training library (including copies of deleted items), imported workouts, sync receipts, account identity links, active sessions, feedback and bug reports and Coach mailbox entries across all devices. Convex keeps a closed-library marker with the hashed library identifier to reject late uploads. **Settings → Reset Woven** erases only the device's local copy and does not delete your Woven Cloud library or your Apple Health records.
 
 ## Apple Health
 
 With your permission, Woven reads:
 
 - heart rate, to broadcast it and show readings during workouts and in workout history
-- workouts from the last 14 days, for coaching context; separately, Woven-created workouts in a 90-day history window, with explicit earlier loading when available
+- workouts from the last 14 days, for coaching context, and newer ones if you turn on **Import workouts**; separately, Woven-created workouts in a 90-day history window, with explicit earlier loading when available
 - sleep, resting heart rate, heart rate variability (SDNN), respiratory rate, blood oxygen, sleeping wrist temperature, cardio fitness (VO₂ max) and 1-minute heart-rate recovery, for training context
 
 Logging sets on Apple Watch works without Health access. Under **Workout actions → Heart rate**, choose **Start recording** for this workout or turn on **Record future workouts** for automatic recording. With your permission Woven runs a HealthKit workout session to collect live heart rate and active energy. Recording a training session does not start a Bluetooth broadcast.
@@ -117,6 +119,7 @@ You can change Woven's Health access at any time in the Health app or in **Setti
 Woven never uses Health data for advertising, marketing or data mining. It shares Health data only in these cases, and only after you choose to:
 
 - **With Woven Coach and its model provider**, when **Share Health context with Coach** is on. See the next section. Apple Health workout identifiers are never sent.
+- **With Woven Cloud**, when **Import workouts** is on. See "Woven Cloud library sync" above.
 - **Over Bluetooth**, when you start a heart-rate broadcast. See "Bluetooth" below.
 
 ## Woven Coach
@@ -287,4 +290,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 223aa064007afbd4ae6d4bc329db123a86a666538fc79a35b496bcce34653499 -->
+<!-- woven-privacy-sha256: 77caa666a3c9b7ea13561d5adf006c6753d757583cfddc91ba9592c376be812a -->
