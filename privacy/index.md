@@ -6,7 +6,7 @@ render_with_liquid: false
 
 # Woven Privacy Policy
 
-Effective December 28, 2026
+Effective December 29, 2026
 
 Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging, an AI training coach and heart-rate broadcasting. It is built by an independent developer ("we", "us"). This policy explains what Woven handles, where that data goes and the choices you have.
 
@@ -64,6 +64,8 @@ When a deletion syncs, Convex marks the item as deleted but keeps the last synce
 
 Convex also keeps a receipt for each sync change it applies until you delete your Woven account. The receipt records when Convex applied the change, its sequence number in your library, the hashed library identifier, the operation ID and the item’s type, ID and new version number. Some exercise IDs include all or part of the exercise name. The receipt does not contain the rest of the item’s content. If your device retries the same operation, the receipt prevents the change from being applied twice.
 
+Convex also keeps a receipt when a Coach change is saved to your plan or undone, until you delete your Woven account. It records the request’s ID, when the change was made, the hashed library identifier, the type, ID, new version number and sequence number of each changed item, and a digest that identifies the change. Some exercise IDs include all or part of the exercise name. The receipt does not contain the rest of the content.
+
 We index completed sets separately in Convex for exercise history. When a workout deletion syncs, Convex removes that workout’s entries from this index.
 
 Your sign-in identity and session credentials stay with Woven’s sign-in service. The following items can sync.
@@ -80,7 +82,7 @@ iCloud is no longer used to sync workouts. Instead, when you sign in with Apple,
 
 Other Apple Health data, heart-rate broadcast history, raw samples, average and maximum heart rate, zone totals and all HR zone settings, Health permissions, sign-in credentials, and (by default) coach chat transcripts, injury/medical restriction notes and personal workout feedback are excluded from library sync and iCloud. Feedback reports are separate from your library and may include messages you choose to send. (Health context is still sent to Coach only per-turn when **Share Health context with Coach** is explicitly enabled.)
 
-**Delete Woven account** in **Settings → Woven account** permanently deletes your Woven Cloud training library (including copies of deleted items), imported workouts, sync receipts, account identity links, active sessions, feedback and bug reports and Coach mailbox entries across all devices. Convex keeps a closed-library marker with the hashed library identifier to reject late uploads. **Settings → Reset Woven** erases only the device's local copy and does not delete your Woven Cloud library or your Apple Health records.
+**Delete Woven account** in **Settings → Woven account** permanently deletes your Woven Cloud training library (including copies of deleted items), imported workouts, sync and Coach change receipts, account identity links, active sessions, feedback and bug reports and Coach mailbox entries across all devices. Convex keeps a closed-library marker with the hashed library identifier to reject late uploads. **Settings → Reset Woven** erases only the device's local copy and does not delete your Woven Cloud library or your Apple Health records.
 
 ## Apple Health
 
@@ -128,7 +130,7 @@ Woven Coach is the app's AI coach. You sign in with Apple or Google and allow Wo
 
 If you let Woven select the model and a workout request fails before Coach shows a reply or starts using tools, Woven may send the same request once to a different model provider through OpenRouter. This includes the same Health context if you chose to share it. If you chose a specific model, Woven does not switch models.
 
-Woven Coach receives the conversation and training context described below, including the Health summary only when you allow sharing, and can query your synced Woven Cloud exercises, saved workout templates and completed set history on the server for your signed-in account so it can reuse tracked movements and program realistic loads. The server uses a separate Coach account identifier. Its Upstash Redis database retains each completed reply, any proposed workout or profile change or feedback draft, the date, turn identifier and a request fingerprint for seven days. The twenty most recent full workout proposals are available for download on devices connected to that account. A reply can contain personal details you discussed. Raw prompts and transcripts are processed in memory by the application. Vercel, Convex, Upstash Redis, OpenRouter and the underlying provider may process service metadata under their own policies. Local reset or turning off Woven Coach removes local access. Server results expire independently, while your synced Woven Cloud library stays until you edit or delete your account.
+Woven Coach receives the conversation and training context described below, including the Health summary only when you allow sharing, and can query your synced Woven Cloud exercises, saved workout templates and completed set history on the server for your signed-in account so it can reuse tracked movements and program realistic loads. When you ask about your saved plan, the server also reads the plan and its workouts from Woven Cloud to check and save Coach’s changes. The server uses a separate Coach account identifier. Its Upstash Redis database retains each completed reply, any proposed workout or profile change or feedback draft, the date, turn identifier and a request fingerprint for seven days. When Coach proposes a change to your saved plan, even if you don't accept it, we also store the hashed library identifier, your time zone, what the change replaces and the IDs of other workouts on the same days with the reply, so that you can undo it. The twenty most recent full workout proposals are available for download on devices connected to that account. A reply can contain personal details you discussed. Raw prompts and transcripts are processed in memory by the application. Vercel, Convex, Upstash Redis, OpenRouter and the underlying provider may process service metadata under their own policies. Local reset or turning off Woven Coach removes local access. Server results expire independently, while your synced Woven Cloud library stays until you edit or delete your account.
 
 When you select an item to discuss, the chip identifies the part of your workout or plan you are asking about. Woven keeps unsent text for that item in memory while the window stays open. Sending includes that context, such as the exercise name, day and week, in your message. When you ask about a workout on Today, Coach also receives the sets and targets shown there, including a suggested workout or its lighter version before you save it. The selected item identifiers stay with the conversation on your device for review and retry.
 
@@ -137,6 +139,7 @@ Woven sends Woven Coach the following when you message the coach or ask it for a
 - up to 12 recent messages. For longer conversations, Woven may include short excerpts from up to six earlier messages you wrote. Your device selects them from the same conversation. It excludes older Coach replies from the excerpts and starts a new excerpt history when you confirm your profile
 - your training profile (goal, schedule, experience, equipment, load, limitations, travel and other notes you provide)
 - your current plan, including workouts you have completed in it, and any draft plan
+- with a saved plan: your time zone, the version numbers of the plan and its workouts, which workouts have work that is only on this device, and the reason if Coach can’t change the plan right now
 - your five most recent Journal entries: the exercises and sets you performed, your feedback and timing. For a linked Apple Health workout, this includes the start time and duration logged in the entry
 - today's date
 
@@ -261,7 +264,7 @@ PostHog is our service provider and processes diagnostics only on our behalf. We
 
 **Woven account**
 
-After signing in, use **Settings → Woven account → Delete Woven account** and confirm. This permanently deletes your Woven Cloud training library (confirmed profile, personal exercise definitions and overrides, saved workout templates, plans, Journal workouts, logged sets and saved timers), sync receipts, account identity links, active sessions, feedback and bug reports and Coach mailbox entries for all devices, and removes the matching Apple account marker from iCloud Keychain. Replies created before the account index was introduced that are not in the download list expire within seven days of creation. Convex retains a closed-library marker with the hashed library identifier to reject late uploads. For hosted accounts, Upstash Redis keeps a closed-account marker so an old personal token cannot reopen the account. Local plans, chats and Apple Health are separate. To remove Woven’s authorization at Apple too, go to **Settings → Apple Account → Sign in with Apple → Woven** on your device. Resetting Woven or signing out is not account deletion.
+After signing in, use **Settings → Woven account → Delete Woven account** and confirm. This permanently deletes your Woven Cloud training library (confirmed profile, personal exercise definitions and overrides, saved workout templates, plans, Journal workouts, logged sets and saved timers), sync and Coach change receipts, account identity links, active sessions, feedback and bug reports and Coach mailbox entries for all devices, and removes the matching Apple account marker from iCloud Keychain. Replies created before the account index was introduced that are not in the download list expire within seven days of creation. Convex retains a closed-library marker with the hashed library identifier to reject late uploads. For hosted accounts, Upstash Redis keeps a closed-account marker so an old personal token cannot reopen the account. Local plans, chats and Apple Health are separate. To remove Woven’s authorization at Apple too, go to **Settings → Apple Account → Sign in with Apple → Woven** on your device. Resetting Woven or signing out is not account deletion.
 
 **Woven Coach**
 
@@ -290,4 +293,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 77caa666a3c9b7ea13561d5adf006c6753d757583cfddc91ba9592c376be812a -->
+<!-- woven-privacy-sha256: 0744caa78bec481e70cc7f804d235fb803f53171d57776b112cf1b2e59316331 -->
