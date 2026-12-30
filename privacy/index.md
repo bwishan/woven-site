@@ -50,6 +50,7 @@ Woven stores the following in its app container on your device. Some items are a
 - Woven may keep extra copies of a workout, including its notes and Health link, so that syncing can't erase work you logged. These copies never sync. **Reset Woven** erases them. If you reset in an older build that doesn't know about them, they stay hidden on the device until you reset again in a newer one.
 - Heart-rate broadcast history, including heart-rate samples, and heart-rate zone settings.
 - For your latest Coach replies, whether your Health readings were available to Coach and, if you share diagnostics, the diagnostic IDs of those requests. We use these to prepare a feedback report if you want to send one. Signing out, deleting your Woven account or **Reset Woven** erases them.
+- When you last opened Woven, so that Coach’s take can catch you up after a week or more. It never syncs, and **Reset Woven** erases it.
 - Preferences, your Woven Coach consent and the hosted model you chose.
 
 This data is written with iOS file protection. The sharing choices below control which parts leave your device. The local library, retained legacy broadcast files and app/App Group preference directories containing health data are excluded from device cloud backups. Conversations, injury notes, personal workout feedback and broadcasts not saved to Apple Health cannot be recovered through Woven Cloud sync or those backups. You can include conversation excerpts in a feedback report.
@@ -293,4 +294,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: f514ab0b49c021eefa6e0c196a39d3b8cce33342cba216ed90bb4e87b2786cd0 -->
+<!-- woven-privacy-sha256: 5e07ec2748a713d0951aac7ee9f84c63833c7da21fadd14a0b23bf072ec80353 -->
