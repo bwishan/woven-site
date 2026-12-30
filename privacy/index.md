@@ -6,7 +6,7 @@ render_with_liquid: false
 
 # Woven Privacy Policy
 
-Effective December 29, 2026
+Effective December 30, 2026
 
 Woven is an iPhone, iPad and Apple Watch app for training plans, workout logging, an AI training coach and heart-rate broadcasting. It is built by an independent developer ("we", "us"). This policy explains what Woven handles, where that data goes and the choices you have.
 
@@ -112,7 +112,7 @@ Woven reads most Health data only when it needs to show it or build coaching con
 - **Heart-rate zones**: when Woven has Health access, it saves your latest Health resting heart rate with its zone settings. If you use Health for your zones, it also saves your preferred Health heart-rate zones.
 - **Link and save**: if you link an Apple Health workout to a planned session, Woven saves that workout's identifier, source app, start time and duration in your Journal entry.
 - **Save to Apple Health**: when you save a Woven workout to Apple Health, Woven records the new Health workout's identifier and activity type in the Journal entry.
-- **Plan reviews**: when **Share Health context with Coach** is on, the latest summary of the readings above may be saved with Woven's local coaching data. This stops the coach from repeating a plan review for unchanged data.
+- **Plan reviews**: when **Share Health context with Coach** is on, the latest summary of the readings above may be saved with Woven's local coaching data. Woven also saves when Coach last reviewed your plan. This stops the coach from repeating a plan review for unchanged data, and from reviewing it more than once a day when only your Apple Health data is new.
 
 Heart-rate records and cached readings stay device-local. Training Journal linking/save metadata can accompany eligible training sync as described above. **Reset Woven** erases Woven's local records, not the Apple Health originals or your Woven Cloud library.
 
@@ -130,16 +130,16 @@ Woven Coach is the app's AI coach. You sign in with Apple or Google and allow Wo
 
 If you let Woven select the model and a workout request fails before Coach shows a reply or starts using tools, Woven may send the same request once to a different model provider through OpenRouter. This includes the same Health context if you chose to share it. If you chose a specific model, Woven does not switch models.
 
-Woven Coach receives the conversation and training context described below, including the Health summary only when you allow sharing, and can query your synced Woven Cloud exercises, saved workout templates and completed set history on the server for your signed-in account so it can reuse tracked movements and program realistic loads. When you ask about your saved plan, the server also reads the plan and its workouts from Woven Cloud to check and save Coach’s changes. The server uses a separate Coach account identifier. Its Upstash Redis database retains each completed reply, any proposed workout or profile change or feedback draft, the date, turn identifier and a request fingerprint for seven days. When Coach proposes a change to your saved plan, even if you don't accept it, we also store the hashed library identifier, your time zone, what the change replaces and the IDs of other workouts on the same days with the reply, so that you can undo it. The twenty most recent full workout proposals are available for download on devices connected to that account. A reply can contain personal details you discussed. Raw prompts and transcripts are processed in memory by the application. Vercel, Convex, Upstash Redis, OpenRouter and the underlying provider may process service metadata under their own policies. Local reset or turning off Woven Coach removes local access. Server results expire independently, while your synced Woven Cloud library stays until you edit or delete your account.
+Woven Coach receives the conversation and training context described below, including the Health summary only when you allow sharing, and can query your synced Woven Cloud exercises, saved workout templates and completed set history on the server for your signed-in account so it can reuse tracked movements and program realistic loads. When you ask about your saved plan, or Coach checks it automatically, the server also reads the plan and its workouts from Woven Cloud to check and save Coach’s changes. The server uses a separate Coach account identifier. Its Upstash Redis database retains each completed reply, any proposed workout or profile change or feedback draft, the date, turn identifier and a request fingerprint for seven days. When Coach proposes a change to your saved plan, even if you don't accept it, we also store the hashed library identifier, your time zone, what the change replaces and the IDs of other workouts on the same days with the reply, so that you can undo it. The twenty most recent full workout proposals are available for download on devices connected to that account. A reply can contain personal details you discussed. Raw prompts and transcripts are processed in memory by the application. Vercel, Convex, Upstash Redis, OpenRouter and the underlying provider may process service metadata under their own policies. Local reset or turning off Woven Coach removes local access. Server results expire independently, while your synced Woven Cloud library stays until you edit or delete your account.
 
 When you select an item to discuss, the chip identifies the part of your workout or plan you are asking about. Woven keeps unsent text for that item in memory while the window stays open. Sending includes that context, such as the exercise name, day and week, in your message. When you ask about a workout on Today, Coach also receives the sets and targets shown there, including a suggested workout or its lighter version before you save it. The selected item identifiers stay with the conversation on your device for review and retry.
 
-Woven sends Woven Coach the following when you message the coach or ask it for a workout. It also sends it automatically when you return to the app with a saved plan, Woven Coach connected and changed training data, so the coach can check your plan. Automatic checks don't run during a workout.
+Woven sends Woven Coach the following when you message the coach or ask it for a workout. It also sends it automatically when you return to the app with a saved plan, Woven Coach connected and changed training data, so the coach can check your plan and suggest a change to it. A suggested change is saved only if you accept it. Automatic checks don't run during a workout.
 
 - up to 12 recent messages. For longer conversations, Woven may include short excerpts from up to six earlier messages you wrote. Your device selects them from the same conversation. It excludes older Coach replies from the excerpts and starts a new excerpt history when you confirm your profile
 - your training profile (goal, schedule, experience, equipment, load, limitations, travel and other notes you provide)
 - your current plan, including workouts you have completed in it, and any draft plan
-- with a saved plan: your time zone, the version numbers of the plan and its workouts, which workouts have work that is only on this device, and the reason if Coach can’t change the plan right now
+- with a saved plan: your time zone, the version numbers of the plan and its workouts, which workouts Coach can’t change, such as those in your Journal, those with work that is only on this device, and today’s workouts that you already made lighter or kept as planned, and the reason if Coach can’t change the plan right now
 - your five most recent Journal entries: the exercises and sets you performed, your feedback and timing. For a linked Apple Health workout, this includes the start time and duration logged in the entry
 - today's date
 
@@ -149,7 +149,7 @@ Coach can propose a recurring training preference. You can confirm, edit or disc
 
 Only if **Share Health context with Coach** is on, Woven also sends:
 
-- a summary of your recent Apple Health workouts (type, duration, date and source app), and the source app of workouts linked in your plan and recent Journal entries
+- a summary of your recent Apple Health workouts (type, duration, local date and time, and source app), without copies of workouts it already gets from Woven, and the source app of workouts linked in your plan and recent Journal entries
 - the latest values of the Health readings listed above, with their dates and sources
 - your current self-reported readiness score and note
 
@@ -293,4 +293,4 @@ For privacy questions or deletion requests:
 - **TestFlight testers**: use **Send Beta Feedback** in TestFlight, or the feedback email shown on Woven's TestFlight page.
 - **App Store users**: use the support link on Woven's App Store page.
 
-<!-- woven-privacy-sha256: 0744caa78bec481e70cc7f804d235fb803f53171d57776b112cf1b2e59316331 -->
+<!-- woven-privacy-sha256: f514ab0b49c021eefa6e0c196a39d3b8cce33342cba216ed90bb4e87b2786cd0 -->
